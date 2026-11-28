@@ -2,7 +2,7 @@
 
 This project serves the authorized Wince v66 browser game from `index.html`.
 
-The browser shows a full-screen **Enter VR** launcher instead of the 2D game. Select it to start VR; the game canvas appears only in the immersive VR session. While playing, a blank black landscape panel floats above the non-dominant index fingernail—tap Y to show or hide it, or hold Y to clean blood. Mannequins can be spawned manually and do not appear automatically.
+The browser shows a full-screen **Enter VR** launcher instead of the 2D game. Selecting it shows a **RAGDOLL RAMPAGE VR** loading screen in the headset for 10 seconds before gameplay starts. The game canvas appears only in the immersive VR session. While playing, a blank black landscape panel floats above the non-dominant index fingernail—tap Y to show or hide it, or hold Y to clean blood. Mannequins can be spawned manually and do not appear automatically.
 
 ## Run locally
 

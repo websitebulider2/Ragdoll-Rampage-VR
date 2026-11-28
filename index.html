@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Wince v66</title>
+<title>Ragdoll Rampage</title>
 <style>
 :root{--panel:rgba(15,17,21,.82);--tx:#eef1f4;--mut:#a3abb5;--ln:rgba(255,255,255,.16);--acc:#e2622d;--bld:#c0141c;--fire:rgba(166,26,22,.9);--bg:#30353b;--bs:1;--op:1}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:rgba(15,17,21,.82);--bg:#30353b}}
@@ -45,6 +45,11 @@ body:not(.vr-active) canvas.gl{visibility:hidden}
 #hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 8px);font-size:12px;color:var(--tx);opacity:.8;text-shadow:0 1px 3px #000;text-align:center;max-width:calc(100% - 340px);pointer-events:none;transition:opacity .6s}
 #toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);background:var(--panel);padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .25s;pointer-events:none;font-weight:600;z-index:30}
 #msg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--bg);font-size:16px;z-index:40}
+#vrLoad{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;box-sizing:border-box;background:#080b10;color:#fff;text-align:center;z-index:50}
+#vrLoad .title{font-size:clamp(24px,6vw,52px);font-weight:800;letter-spacing:.08em}
+#vrLoad .status{font-size:16px;font-weight:700;letter-spacing:.16em;color:#b8c2cc}
+#vrLoad .track{width:min(560px,75vw);height:12px;border-radius:8px;background:#1b2520;overflow:hidden}
+#vrLoad .track i{display:block;width:0;height:100%;background:#39ff14}
 body.edit .hud{outline:2px dashed #ffb48f;outline-offset:4px;cursor:move;pointer-events:auto}
 #cfg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.5);z-index:20}
 #cfg .box{background:#16191e;border:1px solid var(--ln);border-radius:14px;padding:16px 18px;width:min(400px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;box-sizing:border-box}
@@ -142,6 +147,7 @@ body.gp #joy,body.gp #fire,body.gp #grab,body.gp #hint{display:none}
  <div class="seg" style="margin-top:16px"><button class="btn" id="stReset"><span id="stR1">Обнулить</span><span id="stR2" hidden>Точно? Нажми ещё раз</span></button><button class="btn on" id="stClose">Готово</button></div>
 </div></div>
 <div id="vrh"><div class="box"><h3>VR</h3><p id="vrhT"></p><div class="seg"><button class="btn on" id="vrhDl">Скачать игру</button><button class="btn" id="vrhX">Закрыть</button></div></div></div>
+<div id="vrLoad" aria-live="polite"><div class="title">RAGDOLL RAMPAGE VR</div><div class="status">LOADING <span id="vrLoadPct">0%</span></div><div class="track"><i id="vrLoadBar"></i></div></div>
 <div id="editbar"><div>Перетаскивай кнопки пальцем куда удобно</div><button class="btn on" id="bEditDone">Готово</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
@@ -151,7 +157,7 @@ body.gp #joy,body.gp #fire,body.gp #grab,body.gp #hint{display:none}
 (function(){
 'use strict';
 const SRC0=(()=>{try{return'<!DOCTYPE html>\n'+document.documentElement.outerHTML}catch(e){return''}})();
-const VR={on:false,sup:false,base:null,cur:null,M:null,ses:null,C:[],R:null,L:null,turnA:true,align:0,dist:0,lx:null,lz:null,hm:0,msg:'',msgT:0,panel:false,yT:-1,yDone:false,local:false,eye:0,gz:.03,sit:false,seat:0,hover:-1,bT:-1,bDone:false};
+const VR={on:false,loading:false,sup:false,base:null,cur:null,M:null,ses:null,C:[],R:null,L:null,turnA:true,align:0,dist:0,lx:null,lz:null,hm:0,msg:'',msgT:0,panel:false,yT:-1,yDone:false,local:false,eye:0,gz:.03,sit:false,seat:0,hover:-1,bT:-1,bDone:false,loadCanvas:null,loadCtx:null,loadTexture:null,loadMesh:null};
 const $=id=>document.getElementById(id);
 // v65: настройки графики и звука (сохраняются на этом устройстве)
 const GFX={res:0,fps:0,sh:-1,vsh:2,vres:.9,hz:0,blood:1,gore:true,vol:1,show:false},GK='wince.gfx.v1';try{const s=JSON.parse(localStorage.getItem(GK)||'null');if(s&&typeof s==='object')for(const k in GFX)if(typeof s[k]===typeof GFX[k])GFX[k]=s[k]}catch(e){}
@@ -569,13 +575,14 @@ function updDrips(dt){for(let i=DRIPS.length-1;i>=0;i--){const d=DRIPS[i],dy=Mat
 const MAXP=1300,PT=[],PGEO=new THREE.SphereGeometry(1,7,5),PMAT=new THREE.MeshBasicMaterial({color:0xffffff});
 const INST=new THREE.InstancedMesh(PGEO,PMAT,MAXP);INST.frustumCulled=false;scene.add(INST);
 const KCOL=[new THREE.Color(0x7a0509),new THREE.Color(0x8a1014),new THREE.Color(0xb3121c),new THREE.Color(0x7a0509),new THREE.Color(0xb02c36),new THREE.Color(0x5e0307)];
+const VR_BLOOD_COL=new THREE.Color(0x560006); // darker VR-only particle tint
 // цвет каждой капли (алая артериальная, тёмная венозная…); буфер цветов заводится на все капли сразу, пока count = MAXP
 if(INST.setColorAt){for(let i=0;i<MAXP;i++)INST.setColorAt(i,KCOL[0])}INST.count=0;
 const RU=new V3(),TV=new V3(),SDIR=new V3(),BK=new V3(),PP1=new V3(),PHIT=new V3(),IM=new THREE.Matrix4(),IQ=new Q4(),IS=new V3(),VD=new V3();
 function runit(){do{RU.set(rnd(-1,1),rnd(-1,1),rnd(-1,1))}while(RU.lengthSq()>1||RU.lengthSq()<.02);return RU.normalize()}
 let EMIT_SRC=null,DSF=0;
 let EVY=1e9,EVA=null;
-function emit(p,v,r,vol,k){if(GFX.blood!==1){if(GFX.blood<1&&Math.random()>=GFX.blood)return;if(GFX.blood>1){r*=1.14;if(vol)vol*=1.5}}const V=vol||4.18879*r*r*r;let o;if(PT.length>=MAXP){o=PT[ri(PT.length)];o.p.copy(p);o.v.copy(v);o.r=r;o.vol=V;o.k=k||0;o.t=0;o.src=EMIT_SRC}else{o={p:p.clone(),v:v.clone(),r,vol:V,k:k||0,t:0,src:EMIT_SRC};PT.push(o)}
+function emit(p,v,r,vol,k){if(GFX.blood!==1){if(GFX.blood<1&&Math.random()>=GFX.blood)return;if(GFX.blood>1){r*=1.14;if(vol)vol*=1.5}}const V=vol||4.18879*r*r*r;let o;const pCap=VR.on?850:MAXP;if(PT.length>=pCap){o=PT[ri(PT.length)];o.p.copy(p);o.v.copy(v);o.r=r;o.vol=V;o.k=k||0;o.t=0;o.src=EMIT_SRC}else{o={p:p.clone(),v:v.clone(),r,vol:V,k:k||0,t:0,src:EMIT_SRC};PT.push(o)}
  if(EVA)o.v.add(EVA);if(o.v.y>EVY)o.v.y=EVY*(.72+.28*Math.random())}
 // капли, долетевшие до манекена, остаются на его коже (на любом — и на раненом, и на стоящем рядом)
 function dollSph(d){if(d._sf===DSF&&d._sp)return d._sp;let sp=d._sp;if(!sp){sp=d._sp=[];for(const k in d.P){const b=d.P[k].b;for(let i=0;i<b.shapes.length;i++)sp.push({k,b,i,x:0,y:0,z:0,r:b.shapes[i].radius*1.15})}
@@ -616,11 +623,11 @@ function collide(q,p0,p1){
 function updParticles(dt){DSF++;
  for(let i=PT.length-1;i>=0;i--){const q=PT[i];q.t+=dt;const s0=q.v.length();q.v.y-=(q.r<3.5e-4&&q.t>.05&&s0<1.6?78:9.8)*dt;const sp=q.v.length(),kd=7.6e-8/(q.r*q.r)+2e-4*sp/q.r;q.v.multiplyScalar(Math.exp(-Math.min(kd,60)*dt));
   PP1.copy(q.p).addScaledVector(q.v,dt);
-  if(q.t>6||bodyHit(q,PP1)||collide(q,q.p,PP1)){PT[i]=PT[PT.length-1];PT.pop();continue}q.p.copy(PP1)}
+  if(q.t>(VR.on?20:6)||bodyHit(q,PP1)||collide(q,q.p,PP1)){PT[i]=PT[PT.length-1];PT.pop();continue}q.p.copy(PP1)}
  let k=0;const col=!!INST.setColorAt,pxw=2*Math.tan(cam.fov*Math.PI/360)/Math.max(240,rd.domElement.height),cpx=cam.position.x,cpy=cam.position.y,cpz=cam.position.z;
  for(const q of PT){const sp=q.v.length();if(sp>.01)VD.copy(q.v).multiplyScalar(1/sp);else VD.set(0,1,0);const dc=Math.sqrt((q.p.x-cpx)**2+(q.p.y-cpy)**2+(q.p.z-cpz)**2),mn=VR.on?0:dc*pxw*(q.r<3e-4?.45:.8);
   // артериальная струя рисуется сплошной: соседние капли тянутся навстречу друг другу
-  const rv=Math.max(mn,q.r<3e-4?q.r*1.7+.00012:Math.max(q.r*.72,.00055)),hl=q.k===2?Math.max(rv,Math.min(.04,sp*.0095)):rv*(1+Math.min(4,sp*.12));IQ.setFromUnitVectors(UPV,VD);IS.set(rv,hl,rv);IM.compose(q.p,IQ,IS);if(col)INST.setColorAt(k,KCOL[q.k]||KCOL[0]);INST.setMatrixAt(k++,IM)}
+  const rv=Math.max(mn,q.r<3e-4?q.r*1.7+.00012:Math.max(q.r*.72,.00055)),hl=q.k===2?Math.max(rv,Math.min(.04,sp*.0095)):rv*(1+Math.min(4,sp*.12));IQ.setFromUnitVectors(UPV,VD);IS.set(rv,hl,rv);IM.compose(q.p,IQ,IS);if(col)INST.setColorAt(k,VR.on?VR_BLOOD_COL:(KCOL[q.k]||KCOL[0]));INST.setMatrixAt(k++,IM)}
  INST.count=k;INST.instanceMatrix.needsUpdate=true;if(col&&INST.instanceColor)INST.instanceColor.needsUpdate=true}
 function radTex(r,g,b){const c=mkCanvas(64,64),x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba('+r+','+g+','+b+',.85)');gr.addColorStop(.5,'rgba('+r+','+g+','+b+',.35)');gr.addColorStop(1,'rgba('+r+','+g+','+b+',0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
 const MIST_T=radTex(150,12,14),DUST_T=radTex(205,208,212),FLASH_T=radTex(255,214,140),MIST=[];
@@ -3166,18 +3173,38 @@ function vrPanel(){if(!VR.on)return;const g=VP.g;g.clearRect(0,0,VPW,VPH);
  VP.tex.needsUpdate=true
 }
 
+function vrLoadScreen(progress){
+ if(!VR.loadMesh){
+  VR.loadCanvas=document.createElement('canvas');VR.loadCanvas.width=1024;VR.loadCanvas.height=512;
+  VR.loadCtx=VR.loadCanvas.getContext('2d');VR.loadTexture=new THREE.CanvasTexture(VR.loadCanvas);
+  VR.loadTexture.minFilter=THREE.LinearFilter;VR.loadTexture.magFilter=THREE.LinearFilter;VR.loadTexture.generateMipmaps=false;
+  const mat=new THREE.MeshBasicMaterial({map:VR.loadTexture,side:THREE.DoubleSide,depthTest:false,depthWrite:false,toneMapped:false});
+  VR.loadMesh=new THREE.Mesh(new THREE.PlaneGeometry(24,12),mat);VR.loadMesh.position.set(0,0,-5);VR.loadMesh.renderOrder=9999;VR.loadMesh.frustumCulled=false;VR.loadMesh.visible=false;cam.add(VR.loadMesh)
+ }
+ const p=Math.max(0,Math.min(1,progress)),g=VR.loadCtx,w=VR.loadCanvas.width,h=VR.loadCanvas.height;
+ g.fillStyle='#080b10';g.fillRect(0,0,w,h);g.textAlign='center';g.textBaseline='middle';
+ g.fillStyle='#ffffff';g.font='800 54px system-ui,sans-serif';g.fillText('RAGDOLL RAMPAGE VR',w/2,220);
+ g.fillStyle='#b8c2cc';g.font='700 24px system-ui,sans-serif';g.fillText(`LOADING ${Math.floor(p*100)}%`,w/2,300);
+ g.fillStyle='#1b2520';g.fillRect(192,352,640,14);g.fillStyle='#39ff14';g.fillRect(192,352,640*p,14);VR.loadTexture.needsUpdate=true;
+ $('vrLoadPct').textContent=`${Math.floor(p*100)}%`;$('vrLoadBar').style.width=`${Math.floor(p*100)}%`
+}
+
 // вход в VR и выход
 async function vrStart(){ac();if(!navigator.xr)throw new Error('noxr');let ses=null;
+ $('vrLoad').style.display='flex';$('vrLoadPct').textContent='0%';$('vrLoadBar').style.width='0%';
  try{ses=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor'],optionalFeatures:['bounded-floor']});VR.local=false}
  catch(e){if(e&&e.name==='SecurityError')throw e;ses=await navigator.xr.requestSession('immersive-vr');VR.local=true}
  rd.xr.setReferenceSpaceType(VR.local?'local':'local-floor');rd.xr.setFramebufferScaleFactor(GFX.vres||.9);
  grabEnd();trig=false;trigNew=false;await rd.xr.setSession(ses);VR.ses=ses;VR.base=rd.xr.getReferenceSpace();
  try{const bl=ses.renderState.baseLayer;if(bl&&'fixedFoveation' in bl)bl.fixedFoveation=1}catch(e){}
- VR.on=true;document.body.classList.add('vr-active');bVR.style.display='none';VR.eye=VR.local?1.6:0;VR.seat=0;VR.hover=-1;VR.panel=false;VR.page='main';vrRig(PL.x,PL.feet+VR.eye,PL.z,PL.yaw);VR.align=3;VR.lx=VR.lz=null;VR.hm=hmT;
+ VR.on=true;VR.loading=true;document.body.classList.add('vr-active');bVR.style.display='none';$('vrLoad').style.display='none';VR.eye=VR.local?1.6:0;VR.seat=0;VR.hover=-1;VR.panel=false;VR.page='main';vrRig(PL.x,PL.feet+VR.eye,PL.z,PL.yaw);VR.align=3;VR.lx=VR.lz=null;VR.hm=hmT;
+ vrLoadScreen(0);VR.loadMesh.visible=true;
  // в шлеме кадр рисуется дважды (по глазу) — карта теней поменьше
  gfxShadow();
- ses.addEventListener('end',vrEnd);gfxHz();vrAttach();warmShaders();toast(VR.local?'VR: уровень пола не найден — встань прямо':'VR включён');vrPanel()}
-function vrEnd(){if(!VR.on)return;vrRelease();trig=false;trigNew=false;VR.seat=0;VR.hover=-1;const h=cam.position;PL.x=h.x;PL.z=h.z;cam.getWorldDirection(VRd);PL.yaw=Math.atan2(-VRd.x,-VRd.z);PL.pitch=clamp(Math.asin(clamp(VRd.y,-1,1)),-1.2,1.2);
+ ses.addEventListener('end',vrEnd);gfxHz();vrAttach();warmShaders();
+ const loadStart=performance.now();while(VR.on&&performance.now()-loadStart<10000){vrLoadScreen((performance.now()-loadStart)/10000);await new Promise(resolve=>setTimeout(resolve,100))}
+ if(!VR.on)return;vrLoadScreen(1);VR.loading=false;VR.loadMesh.visible=false;toast(VR.local?'VR: уровень пола не найден — встань прямо':'VR включён');vrPanel()}
+function vrEnd(){if(!VR.on)return;vrRelease();trig=false;trigNew=false;VR.loading=false;if(VR.loadMesh)VR.loadMesh.visible=false;$('vrLoad').style.display='none';VR.seat=0;VR.hover=-1;const h=cam.position;PL.x=h.x;PL.z=h.z;cam.getWorldDirection(VRd);PL.yaw=Math.atan2(-VRd.x,-VRd.z);PL.pitch=clamp(Math.asin(clamp(VRd.y,-1,1)),-1.2,1.2);
  VR.on=false;document.body.classList.remove('vr-active');bVR.style.display='';VR.cur=null;VR.base=null;VR.ses=null;vrAttach();cam.rotation.order='YXZ';cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
  gfxShadow();gfxRes();toast('VR выключен')}
 // кнопка «VR». Внутри страницы claude.ai браузер может запретить VR — тогда игра открывается в отдельной вкладке или скачивается файлом
@@ -3185,7 +3212,7 @@ const bVR=$('bVR');
  bVR.style.display='';
 if(!navigator.xr&&/Quest|Oculus|Pico/i.test(navigator.userAgent||'')){bVR.style.display='';bVR.classList.add('dim')}
 if(navigator.xr&&navigator.xr.isSessionSupported){bVR.style.display='';navigator.xr.isSessionSupported('immersive-vr').then(ok=>{VR.sup=!!ok;bVR.classList.toggle('dim',!ok)}).catch(()=>{VR.sup=false;bVR.classList.add('dim')})}
-bVR.onclick=async()=>{if(editing||VR.on)return;ac();try{await vrStart()}catch(e){vrBlocked(e)}};
+bVR.onclick=async()=>{if(editing||VR.on)return;ac();try{await vrStart()}catch(e){$('vrLoad').style.display='none';vrBlocked(e)}};
 function vrFramed(){try{return window.top!==window.self}catch(e){return true}}
 function vrBlocked(e){if(vrFramed()){let w=null;try{if(/^https?:/.test(location.href))w=window.open(location.href,'_blank')}catch(_){}if(w){toast('Внутри страницы claude.ai VR заблокирован — открыл игру в новой вкладке, нажми VR там');return}}
  $('vrhDl').style.display=window.claude&&window.claude.use?'':'none';$('vrhT').textContent=tr(!navigator.xr?'Это окно не умеет VR (например, просмотр файла или встроенный браузер приложения). Открой игру по ссылке в браузере шлема и нажми VR.':location.protocol==='content:'?'Игра открыта из «Файлов» (адрес начинается с content://) — так браузер шлема не даёт включить VR. Открой игру по ссылке в браузере шлема и нажми VR.':vrFramed()?'Браузер не даёт запустить VR внутри страницы claude.ai. Скачай игру файлом и открой его в браузере шлема — там кнопка VR заработает.':'Этот браузер не смог запустить VR. Открой игру в браузере шлема (Meta Quest, Pico) и нажми VR.');$('vrh').style.display='flex'}
@@ -6740,6 +6767,7 @@ function postRag(d,dt){const held=isHeld(d),cr=d.rag&&(d.st==='crawl'||d.st==='t
   if(b.position.y-gy<.2){const hs=Math.hypot(v.x,v.z),f=Math.max(0,1-(cr?3:(hs<.5?12:4.5))*dt);v.x*=f;v.z*=f;b.angularVelocity.scale(Math.max(0,1-(cr?2:4)*dt),b.angularVelocity)}}}
 function loop(now){if(gfxSkip(now))return;try{gfxTick(now)}catch(e){}const rdt=Math.min((now-last)/1000,.05),dt=paused?0:rdt*TSC;last=now;try{frame(rdt,dt)}catch(e){bugLog('frame',e)}try{rd.render(scene,cam)}catch(e){bugLog('render',e)}}
 function frame(rdt,dt){
+ if(VR.loading)return;
  try{gpPoll(rdt)}catch(e){bugLog('gp',e)}
  if(VR.on)try{vrBlock()}catch(e){bugLog('vrBlock',e)}
  if(!lowQ&&!paused&&!VR.on&&!GFX.res){perfT+=rdt;perfN++;if(perfT>4){if(perfN/perfT<30&&(window.devicePixelRatio||1)>1){lowQ=true;rd.setPixelRatio(1)}perfT=0;perfN=0}}
