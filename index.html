@@ -778,10 +778,10 @@ for(const sd of['L','R']){
  BODYGEO['leg'+sd]=buildGeo([[REG['leg'+sd],14,.022,(x,y)=>chain(y,[{v:.48,lo:'ll'+sd,hi:'ul'+sd,w:.035},{v:.89,lo:'ul'+sd,hi:'pelvis',w:.03,m:.4}])],[REG['foot'+sd],12,.02,()=>[['ll'+sd,1]]]])}
 function makeSkin(d){const root=new THREE.Group();scene.add(root);
  const bones=PD.map(def=>{const b=new THREE.Bone();b.position.set(def.c[0],def.c[1],def.c[2]);root.add(b);return b});for(let i=0;i<SLN;i++){const b=new THREE.Bone();root.add(b);bones.push(b)}root.updateMatrixWorld(true);
- const sk=new THREE.Skeleton(bones),c=mkCanvas(ATL,ATL),cg=c.getContext('2d'),bc=mkCanvas(ATL,ATL),g=bc.getContext('2d');cg.drawImage(SKINBASE,0,0);
+ const sk=new THREE.Skeleton(bones),c=mkCanvas(ATL,ATL),cg=c.getContext('2d'),bc=mkCanvas(ATL,ATL),g=bc.getContext('2d');cg.drawImage((d.base=charBase(d)),0,0);
  let rc=null,rg=null,rtex=null;if(HASFILTER){rc=mkCanvas(256,256);rg=rc.getContext('2d');rg.fillStyle='rgb(148,148,148)';rg.fillRect(0,0,256,256);rtex=new THREE.CanvasTexture(rc);rtex.generateMipmaps=false;rtex.minFilter=THREE.LinearFilter}
  const tex=new THREE.CanvasTexture(c);tex.generateMipmaps=false;tex.minFilter=THREE.LinearFilter;
- const baseColor=new THREE.Color(SKIN_TONES[ri(SKIN_TONES.length)]),mat=new THREE.MeshStandardMaterial({map:tex,color:baseColor,roughness:rtex?1:.55,roughnessMap:rtex,skinning:true}),neckMat=new THREE.MeshStandardMaterial({color:baseColor,roughness:.62}),neckMesh=new THREE.Mesh(NECK_SKIN_GEO,neckMat),meshes={};
+ const baseColor=new THREE.Color(d.ch.tone),mat=new THREE.MeshStandardMaterial({map:tex,color:baseColor,roughness:rtex?1:.55,roughnessMap:rtex,skinning:true}),neckMat=new THREE.MeshStandardMaterial({color:baseColor,roughness:.62}),neckMesh=new THREE.Mesh(NECK_SKIN_GEO,neckMat),meshes={};
  neckMesh.visible=false;neckMesh.castShadow=true;root.add(neckMesh);
  for(const k in BODYGEO){let geo=BODYGEO[k];if(k==='head')geo=shapeHeadGeo(geo.clone(),d.faceShape,22,22);
   const m=new THREE.SkinnedMesh(geo,mat);if(k==='head')m.userData.own=true;m.frustumCulled=false;m.castShadow=true;m.receiveShadow=true;root.add(m);m.bind(sk);meshes[k]=m}
@@ -897,7 +897,7 @@ function paintSoak(d,R,sr,o){const r=R.rect,x=r[0]+o.th/TAU*r[2],y0=r[1]+(sr[2]-
 function endCoat(d,k,top){const sr=SOAKR[k];if(!sr||!d.skin)return;const R=REG[sr[0]],r=R.rect,te=top?sr[2]:sr[1],dir=top?-1:1,yOf=t=>r[1]+(t-R.t0)/(R.t1-R.t0)*r[3],G=rng(ri(1e9));
  rpaint(d,R,r[0]+r[2]/2,r[2],(g,o)=>{if(o)return;g.fillStyle='rgb(120,5,13)';g.beginPath();g.moveTo(r[0],yOf(te));const N=26;
   for(let i=0;i<=N;i++){const th=i/N*TAU,t=te+dir*.045*(.4+G()*.75+.35*(.5+.5*Math.cos(th)));g.lineTo(r[0]+i/N*r[2],yOf(t))}g.lineTo(r[0]+r[2],yOf(te));g.closePath();g.fill()})}
-function flushBody(dt){let n=0;for(const d of DOLLS){const s=d.skin;s.t-=dt;if(s.dirty&&s.t<=0&&n<3){s.cg.drawImage(SKINBASE,0,0);if(d.bz)s.cg.drawImage(d.bz.c,0,0);if(d.sootC)s.cg.drawImage(d.sootC,0,0);s.cg.drawImage(s.bc,0,0);if(d.holes)drawHoles(d,s.cg);s.tex.needsUpdate=true;
+function flushBody(dt){let n=0;for(const d of DOLLS){const s=d.skin;s.t-=dt;if(s.dirty&&s.t<=0&&n<3){s.cg.drawImage(d.base||SKINBASE,0,0);if(d.bz)s.cg.drawImage(d.bz.c,0,0);if(d.sootC)s.cg.drawImage(d.sootC,0,0);s.cg.drawImage(s.bc,0,0);if(d.holes)drawHoles(d,s.cg);s.tex.needsUpdate=true;
   if(s.rg&&(s.rn++%3===0)){const g=s.rg;g.filter='none';g.globalAlpha=1;g.fillStyle='rgb(148,148,148)';g.fillRect(0,0,256,256);g.filter='brightness(0)';g.globalAlpha=.42;g.drawImage(s.bc,0,0,256,256);g.globalAlpha=1;g.filter='none';s.rtex.needsUpdate=true}
   s.dirty=false;s.t=.09;n++}}}
 
@@ -1998,7 +1998,37 @@ const SKINBASE=(()=>{const c=mkCanvas(ATL,ATL),g=c.getContext('2d');g.fillStyle=
   g.translate(cx,p[1]);g.scale(rx/m,ry/m);const gr=g.createRadialGradient(0,0,0,0,0,m);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(-m,-m,2*m,2*m);g.restore()}};
  for(const s of[-1,1]){spot(s*.034,1.625,8,8,'rgba(118,76,56,.42)');spot(s*.052,1.583,9,7,'rgba(214,136,118,.2)')}
  spot(0,1.572,5,3,'rgba(128,84,62,.3)');spot(0,1.536,8,4,'rgba(128,86,64,.2)');return c})();
-function makeFace(d){const hg=d.P.head.g,root=new THREE.Group();root.scale.set(d.faceShape.width,d.faceShape.height,d.faceShape.depth);hg.add(root);const R=rng(d.id*977+13),irm=FIRIS[Math.floor(R()*FIRIS.length)];
+
+// ===== три персонажа вместо манекенов: одежда и волосы рисуются в атлас кожи, поэтому кровь, порезы и пятна ложатся прямо на одежду =====
+const CHARS=[
+ {tone:0xfff0e2,top:'#26272b',long:false,pants:'#3f6fa3',cap:true,cuff:'#6e98cc',shoe:'#ececec',sock:'#f4f4f4',hair:'#8b3d24',hs:'long'},
+ {tone:0xf2d8c3,top:'#7d1f26',long:false,pants:'#1c2a4a',band:'#c9ccd1',shoe:'#17171a',sock:'#17171a',hair:'#3b2417',hs:'short'},
+ {tone:0xe2c0a3,top:'#3f5b8a',long:true,pants:'#a88c5e',belt:'#121212',shoe:'#17171a',sock:'#17171a',hair:'#2a2523',hs:'bald'}];
+let CHI=0;
+function charBase(d){const C=d.ch=CHARS[CHI++%CHARS.length],c=mkCanvas(ATL,ATL),g=c.getContext('2d');g.drawImage(SKINBASE,0,0);
+ const tr=(C.tone>>16&255)/255,tg=(C.tone>>8&255)/255,tb=(C.tone&255)/255;
+ // цвет делится на тон кожи: материал умножает текстуру на baseColor, и одежда получается нужного цвета
+ const k=h=>{const n=parseInt(h.slice(1),16),f=(v,t)=>Math.round(Math.min(1,v/255/t)*255);return 'rgb('+f(n>>16&255,tr)+','+f(n>>8&255,tg)+','+f(n&255,tb)+')'};
+ const hem=159,R=(x,y,w,h,col)=>{g.fillStyle=k(col);g.fillRect(x,y,w,h)};
+ R(0,0,256,hem,C.top);R(0,hem,256,224-hem,C.pants);
+ if(C.band)R(0,hem-6,256,8,C.band);if(C.belt){R(0,hem-1,256,7,C.belt);R(0,hem+1,6,3,'#c9b458')}
+ g.fillStyle='rgba(0,0,0,.09)';for(let i=0;i<9;i++){const x=i*28+((i*37)%11);g.fillRect(x,12,2,hem-24)}
+ g.fillStyle=k(C.long?'#d5b99b':'#e9c3a6');for(const x of[0,256]){g.beginPath();g.ellipse(x,0,15,13,0,0,TAU);g.fill()}
+ for(const x0 of[256,320]){const e=C.long?201:72;R(x0,0,64,e,C.top);if(C.long)R(x0,e-5,64,6,'#34486f')}
+ for(const x0 of[384,448]){const e=C.cap?164:250;R(x0,0,64,e,C.pants);if(C.cap)R(x0,e-12,64,12,C.cuff);R(x0,244,64,12,C.sock)}
+ R(192,224,64,64,C.shoe);R(192,288,64,64,C.shoe);
+ // волосы
+ const r=[0,224,192,96];g.fillStyle=k(C.hair);
+ for(let u=0;u<192;u++){const th=u/192*TAU,dd=(1-Math.cos(th))/2,bot=C.hs==='long'?19+50*Math.pow(dd,1.1):C.hs==='short'?17+34*Math.pow(dd,1.3):0;
+  if(C.hs==='bald'){if(dd>.4)g.fillRect(u,224+34,1,6+26*dd)}else g.fillRect(u,224,1,bot)}
+ return c}
+function charHair(d,root){const C=d.ch;if(!C||C.hs==='bald')return;
+ const ab=F_HEAD(1.64),rx=ab[0],rz=ab[1],m=new THREE.MeshStandardMaterial({color:C.hair,roughness:.62}),lg=C.hs==='long';
+ const cap=new THREE.Mesh(new THREE.SphereGeometry(1,28,18,0,TAU,0,Math.PI*(lg?.58:.5)),m);
+ cap.scale.set(rx*1.08,.112,rz*1.1);cap.position.set(0,.03,-.004);cap.rotation.x=-.6;cap.castShadow=true;root.add(cap);
+ if(lg){const t=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),m);t.scale.set(.02,.085,.02);t.position.set(0,-.01,-rz*1.05-.012);t.rotation.x=.25;t.castShadow=true;root.add(t);
+  const tie=new THREE.Mesh(new THREE.TorusGeometry(.018,.005,6,12),new THREE.MeshStandardMaterial({color:0x222222,roughness:.5}));tie.position.set(0,.022,-rz*1.05-.004);tie.rotation.x=.9;root.add(tie)}}
+function makeFace(d){const hg=d.P.head.g,root=new THREE.Group();root.scale.set(d.faceShape.width,d.faceShape.height,d.faceShape.depth);hg.add(root);try{charHair(d,root)}catch(e){bugLog('hair',e)}const R=rng(d.id*977+13),irm=FIRIS[Math.floor(R()*FIRIS.length)];
  const F={root,eyes:[],brows:[],p:{},cur:{},gz:{y:0,p:0,ty:0,tp:0,t:0,has:false,w:new V3()},bl:{t:0,next:rnd(1,4)},shut:0,peek:0,startle:0,cough:0,mbl:0,
   deadLid:.04+R()*.3,deadOpen:.2+R()*.45};
  for(const s of[-1,1]){const x=s*.034,zc=headZ(.034,1.622)+.0014-ER,g=new THREE.Group();g.position.set(x,.022,zc);g.rotation.order='YXZ';
