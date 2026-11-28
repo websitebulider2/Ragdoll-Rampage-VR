@@ -9,6 +9,7 @@
 :root[data-theme="dark"]{--panel:rgba(15,17,21,.82);--bg:#30353b}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 canvas.gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+body:not(.vr-active) canvas.gl{visibility:hidden}
 .btn{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#061000;background:#39ff14;border:1px solid #21d900;border-radius:10px;padding:9px 12px;touch-action:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
 .btn:active,.btn.on{background:#75ff4a;border-color:#b4ff9d}
 .btn:focus-visible{outline:2px solid #39ff14;outline-offset:2px}
@@ -59,7 +60,7 @@ body.edit .hud{outline:2px dashed #ffb48f;outline-offset:4px;cursor:move;pointer
 .crow label{font-size:13px}input[type=range]{width:150px;accent-color:#e2622d;touch-action:pan-x}input[type=checkbox]{width:22px;height:22px;accent-color:#e2622d}
 .seg{display:flex;gap:8px}.seg .btn{flex:1}
 #editbar{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:10px;background:var(--panel);padding:12px 16px;border-radius:12px;z-index:15;text-align:center}
-#bVR{background:#39ff14;border-color:#21d900;color:#061000;font-weight:800;letter-spacing:.05em}#bVR.dim{opacity:.6}
+#bVR{background:#39ff14;border-color:#21d900;color:#061000;font-weight:800;letter-spacing:.05em}#tools #bVR{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;box-sizing:border-box;border-radius:0;padding:0;display:grid;place-items:center;font-size:clamp(28px,6vw,64px);z-index:5}#bVR.dim{opacity:.6}
 #vrh{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:25}
 #vrh .box{background:#16191e;border:1px solid var(--ln);border-radius:14px;padding:16px 18px;width:min(420px,calc(100% - 32px));box-sizing:border-box}#vrh h3{margin:0 0 8px;font-size:16px}#vrh p{margin:0 0 14px;color:var(--mut);font-size:13px;line-height:1.45}
 @media (max-width:700px){#tel{width:178px;padding:7px 9px}.id{font-size:15px}#hint{display:none}.btn{padding:8px 10px;font-size:12px}}
@@ -77,7 +78,7 @@ body.gp #joy,body.gp #fire,body.gp #grab,body.gp #hint{display:none}
 <div id="msg">Не удалось загрузить 3D-библиотеки. Проверь интернет и обнови страницу.</div>
 <div id="cross"></div><div id="hm"></div>
 <div id="tel" class="hud"><div class="th"><b>WINCE v66</b><span>телеметрия</span></div><div id="tb"></div><div id="med"><div class="mh"><b>Травмы</b><span id="medN"></span></div><div class="mb"><canvas id="medFig"></canvas><div id="medL"></div></div></div></div>
-<div id="tools" class="hud"><button class="btn" id="bVR">VR</button><button class="btn" id="bAi">Отключить ИИ</button><button class="btn" id="bGhost">Невидимка</button><button class="btn" id="bSlow">Замедление</button><button class="btn" id="bClean">Убрать кровь</button><button class="btn" id="bReset">Сброс</button><button class="btn" id="bXr">Рентген</button><button class="btn" id="bSt">Статистика</button><button class="btn" id="bCfg">Настройки</button></div>
+<div id="tools" class="hud"><button class="btn" id="bVR">Enter VR</button><button class="btn" id="bAi">Отключить ИИ</button><button class="btn" id="bGhost">Невидимка</button><button class="btn" id="bSlow">Замедление</button><button class="btn" id="bClean">Убрать кровь</button><button class="btn" id="bReset">Сброс</button><button class="btn" id="bXr">Рентген</button><button class="btn" id="bSt">Статистика</button><button class="btn" id="bCfg">Настройки</button></div>
 <div id="joy" class="hud"><div id="knob"></div></div>
 <button class="btn hud" id="wpn">Пистолет</button>
 <button class="btn" id="medt" style="display:none"></button><button class="btn" id="mact" style="display:none"></button><button class="btn" id="bmbt" style="display:none"></button><button class="btn" id="cst" style="display:none"></button>
@@ -3172,12 +3173,12 @@ async function vrStart(){ac();if(!navigator.xr)throw new Error('noxr');let ses=n
  rd.xr.setReferenceSpaceType(VR.local?'local':'local-floor');rd.xr.setFramebufferScaleFactor(GFX.vres||.9);
  grabEnd();trig=false;trigNew=false;await rd.xr.setSession(ses);VR.ses=ses;VR.base=rd.xr.getReferenceSpace();
  try{const bl=ses.renderState.baseLayer;if(bl&&'fixedFoveation' in bl)bl.fixedFoveation=1}catch(e){}
- VR.on=true;VR.eye=VR.local?1.6:0;VR.seat=0;VR.hover=-1;VR.panel=false;VR.page='main';vrRig(PL.x,PL.feet+VR.eye,PL.z,PL.yaw);VR.align=3;VR.lx=VR.lz=null;VR.hm=hmT;
+ VR.on=true;document.body.classList.add('vr-active');bVR.style.display='none';VR.eye=VR.local?1.6:0;VR.seat=0;VR.hover=-1;VR.panel=false;VR.page='main';vrRig(PL.x,PL.feet+VR.eye,PL.z,PL.yaw);VR.align=3;VR.lx=VR.lz=null;VR.hm=hmT;
  // в шлеме кадр рисуется дважды (по глазу) — карта теней поменьше
  gfxShadow();
  ses.addEventListener('end',vrEnd);gfxHz();vrAttach();warmShaders();toast(VR.local?'VR: уровень пола не найден — встань прямо':'VR включён');vrPanel()}
 function vrEnd(){if(!VR.on)return;vrRelease();trig=false;trigNew=false;VR.seat=0;VR.hover=-1;const h=cam.position;PL.x=h.x;PL.z=h.z;cam.getWorldDirection(VRd);PL.yaw=Math.atan2(-VRd.x,-VRd.z);PL.pitch=clamp(Math.asin(clamp(VRd.y,-1,1)),-1.2,1.2);
- VR.on=false;VR.cur=null;VR.base=null;VR.ses=null;vrAttach();cam.rotation.order='YXZ';cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
+ VR.on=false;document.body.classList.remove('vr-active');bVR.style.display='';VR.cur=null;VR.base=null;VR.ses=null;vrAttach();cam.rotation.order='YXZ';cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
  gfxShadow();gfxRes();toast('VR выключен')}
 // кнопка «VR». Внутри страницы claude.ai браузер может запретить VR — тогда игра открывается в отдельной вкладке или скачивается файлом
 const bVR=$('bVR');
