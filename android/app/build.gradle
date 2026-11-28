@@ -1,0 +1,26 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.ragdollrampagevr.launcher"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.ragdollrampagevr.launcher"
+        minSdk 29
+        targetSdk 32
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "GAME_URL", "\"https://websitebulider2.github.io/Ragdoll-Rampage-VR/?app=quest\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

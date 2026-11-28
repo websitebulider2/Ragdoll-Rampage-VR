@@ -9,9 +9,9 @@
 :root[data-theme="dark"]{--panel:rgba(15,17,21,.82);--bg:#30353b}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 canvas.gl{position:fixed;inset:0;width:100%;height:100%;display:block}
-.btn{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--panel);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;touch-action:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
-.btn:active,.btn.on{background:rgba(226,98,45,.88);border-color:transparent}
-.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#061000;background:#39ff14;border:1px solid #21d900;border-radius:10px;padding:9px 12px;touch-action:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.btn:active,.btn.on{background:#75ff4a;border-color:#b4ff9d}
+.btn:focus-visible{outline:2px solid #39ff14;outline-offset:2px}
 #tools{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px);display:flex;flex-direction:column;gap:7px;z-index:2}
 #tel{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);width:228px;background:var(--panel);border-left:3px solid var(--acc);border-radius:8px;padding:9px 11px 10px;pointer-events:none;z-index:1}
 #tel .th{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--mut)}
@@ -59,7 +59,7 @@ body.edit .hud{outline:2px dashed #ffb48f;outline-offset:4px;cursor:move;pointer
 .crow label{font-size:13px}input[type=range]{width:150px;accent-color:#e2622d;touch-action:pan-x}input[type=checkbox]{width:22px;height:22px;accent-color:#e2622d}
 .seg{display:flex;gap:8px}.seg .btn{flex:1}
 #editbar{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:10px;background:var(--panel);padding:12px 16px;border-radius:12px;z-index:15;text-align:center}
-#bVR{background:rgba(226,98,45,.92);border-color:transparent;font-weight:800;letter-spacing:.05em}#bVR.dim{opacity:.6}
+#bVR{background:#39ff14;border-color:#21d900;color:#061000;font-weight:800;letter-spacing:.05em}#bVR.dim{opacity:.6}
 #vrh{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:25}
 #vrh .box{background:#16191e;border:1px solid var(--ln);border-radius:14px;padding:16px 18px;width:min(420px,calc(100% - 32px));box-sizing:border-box}#vrh h3{margin:0 0 8px;font-size:16px}#vrh p{margin:0 0 14px;color:var(--mut);font-size:13px;line-height:1.45}
 @media (max-width:700px){#tel{width:178px;padding:7px 9px}.id{font-size:15px}#hint{display:none}.btn{padding:8px 10px;font-size:12px}}
@@ -69,9 +69,10 @@ body.edit .hud{outline:2px dashed #ffb48f;outline-offset:4px;cursor:move;pointer
 #med{display:none;margin-top:8px;border-top:1px solid rgba(255,255,255,.1);padding-top:6px}#med .mh{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--mut)}#med .mh b{color:var(--tx);font-size:12px}#medN i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 3px 0 7px}#med .mb{display:flex;gap:8px;margin-top:5px}#medFig{width:62px;height:118px;flex:none;display:block}#medL{flex:1;min-width:0;max-height:118px;overflow-y:auto;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin}#medL.more{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}#medL .mi{display:flex;gap:5px;font-size:10.5px;line-height:1.25;margin-bottom:5px}#medL .mi>i{flex:none;width:7px;height:7px;border-radius:50%;margin-top:3px}#medL .mi b{display:block;color:var(--tx);font-weight:600}#medL .mi span{color:#a9b2bc}#medL .none{font-size:10.5px;color:var(--mut)}@media (max-width:700px){#medFig{width:52px;height:100px}#medL{max-height:100px}}@media (max-height:520px){#med{margin-top:5px;padding-top:4px}#medFig{width:42px;height:80px}#medL{max-height:80px}}
 #mact{position:fixed;min-width:94px;opacity:var(--op);z-index:3;background:rgba(122,92,48,.88);border-color:transparent}#mact.stab{background:rgba(150,38,30,.9)}
 #fps{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);display:none;background:var(--panel);border-radius:6px;padding:3px 8px;font:600 12px system-ui,sans-serif;color:#cfe8c9;pointer-events:none;z-index:2}
-#cfg .btn{touch-action:pan-y}#cfg .tabs{display:flex;gap:6px;margin:2px 0 4px}#cfg .tab{flex:1;padding:8px 4px}#cfg .tp{min-height:120px}#cfg .wide{width:100%;margin-top:6px}#cfg .note{margin:10px 0 0;font-size:11.5px;color:var(--mut)}#cfg .lrow .seg .btn{padding:8px 4px;font-size:12.5px}.gph{margin-top:14px;font-size:12px;color:var(--mut)}.gph b{color:var(--tx);font-size:12.5px}.gph dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:7px 0 0}.gph dt{color:var(--tx);font-weight:600}.gph dd{margin:0}
+#cfg .btn{touch-action:pan-y}#cfg .tabs{display:flex;gap:6px;margin:2px 0 4px}#cfg .tab{flex:1;padding:8px 4px;background:#792bdb;border-color:#b678ff;color:#fff}#cfg .tab.on{background:#a64dff;border-color:#d6adff;color:#fff}#cfg .tp{min-height:120px}#cfg .wide{width:100%;margin-top:6px}#cfg .note{margin:10px 0 0;font-size:11.5px;color:var(--mut)}#cfg .lrow .seg .btn{padding:8px 4px;font-size:12.5px}.gph{margin-top:14px;font-size:12px;color:var(--mut)}.gph b{color:var(--tx);font-size:12.5px}.gph dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:7px 0 0}.gph dt{color:var(--tx);font-weight:600}.gph dd{margin:0}
 body.gp #joy,body.gp #fire,body.gp #grab,body.gp #hint{display:none}
 #bmbt,#cst{position:fixed;min-width:94px;opacity:var(--op);z-index:3;background:rgba(58,62,68,.88);border-color:transparent}#bmbt.arm{background:rgba(168,30,22,.92)}#cst.arm{background:rgba(200,92,30,.92)}#xfl{position:fixed;inset:0;background:#fff4dc;opacity:0;pointer-events:none;z-index:6}
+#tools .btn:not(#bCfg):not(#bVR),#tel,#joy,#wpn,#medt,#mact,#bmbt,#cst,#medp,#twg,#grab,#fire,#hint,#toast,#fps,#statp,#vrh,#editbar{display:none!important}
 </style></head><body>
 <div id="msg">Не удалось загрузить 3D-библиотеки. Проверь интернет и обнови страницу.</div>
 <div id="cross"></div><div id="hm"></div>
@@ -122,6 +123,7 @@ body.gp #joy,body.gp #fire,body.gp #grab,body.gp #hint{display:none}
  <section class="tp" data-tab="spawn" hidden>
  <button class="btn wide" id="bSpawnNpc">Создать NPC</button>
  <button class="btn wide" id="bSpawnKnife">Создать нож</button>
+ <p class="note">Прицелься на нож и нажми E, чтобы подобрать. Нажми E ещё раз, чтобы бросить.</p>
  </section>
  <div class="seg" style="margin-top:14px"><button class="btn on" id="bCfgClose">Готово</button></div>
 </div></div>
@@ -160,6 +162,7 @@ try{LANG=localStorage.getItem(LK)||''}catch(e){}
 if(LANGS.indexOf(LANG)<0)LANG='en';
 const DICT=[
 ['Создать NPC','Dodaj NPC','Spawn NPC'],['Создать нож','Dodaj nóż','Spawn Knife'],
+['Прицелься на нож и нажми E, чтобы подобрать. Нажми E ещё раз, чтобы бросить.','Wyceluj w nóż i naciśnij E, aby go podnieść. Naciśnij E ponownie, aby go upuścić.','Aim at the knife and press E to pick it up. Press E again to drop it.'],
 ['Граната','Granat','Grenade'],['Бомба','Bomba','Bomb'],['Бензопила','Piła spalinowa','Chainsaw'],['Граната: держи «Огонь» — дальше бросок, отпусти — бросок','Granat: trzymaj „Ogień” — dalszy rzut, puść — rzut','Grenade: hold Fire for a longer throw, release to throw'],['Граната: нажми курок — чека, отпусти на замахе — бросок','Granat: spust — zawleczka, puść w zamachu — rzut','Grenade: trigger pulls the pin, release mid-swing to throw'],['Граната: держи «Огонь» — замах, отпусти — бросок. Взрыв через 3–4 с','Granat: trzymaj „Ogień” — zamach, puść — rzut. Wybuch po 3–4 s','Grenade: hold Fire to wind up, release to throw. Blows up in 3–4 s'],['Больше трёх нельзя — сначала взорви','Więcej niż trzy nie można — najpierw zdetonuj','No more than three — detonate first'],['Бомба установлена. Взорвать — кнопка «Взорвать»','Bomba podłożona. Detonacja — przycisk „Zdetonuj”','Bomb placed. Detonate with the Detonate button'],[' (курок левой руки)',' (spust lewej ręki)',' (left trigger)'],[' или F',' lub F',' or F'],['Бомб установлено: ','Podłożonych bomb: ','Bombs placed: '],['Подойди ближе к манекену, стене или полу','Podejdź bliżej do manekina, ściany lub podłogi','Get closer to a mannequin, wall or floor'],['Взорвать — курок левой руки','Detonacja — spust lewej ręki','Detonate with the left trigger'],['Поднеси бомбу вплотную к манекену, стене или полу','Przyłóż bombę do manekina, ściany lub podłogi','Hold the bomb against a mannequin, wall or floor'],['Бомб нет — поставь сначала','Brak bomb — najpierw podłóż','No bombs — place one first'],['Взорвать бомбы','Zdetonuj bomby','Detonate bombs'],['Взорвать','Zdetonuj','Detonate'],['Бомба: «Огонь» — прилепить (до трёх), кнопка над оружием или F — взорвать','Bomba: „Ogień” — przyklej (do trzech), przycisk nad bronią lub F — detonacja','Bomb: Fire sticks it on (up to three), the button above the weapon or F detonates'],['Не завелась — дёрни ещё','Nie odpaliła — szarpnij jeszcze','Did not start — pull again'],['Бензопила завелась','Piła odpaliła','Chainsaw started'],['Пила: сверху вниз','Piła: z góry w dół','Saw: top to bottom'],['Пила: поперёк','Piła: w poprzek','Saw: across'],['Заглушена','Wyłączona','Off'],['Сверху вниз','Z góry w dół','Top down'],['Поперёк','W poprzek','Across'],['Пила: «Огонь» — дёрнуть стартер, потом держи «Огонь» — газ. Кнопка над оружием — поперёк / сверху вниз, держи её — заглушить','Piła: „Ogień” — szarpnij rozrusznik, potem trzymaj „Ogień” — gaz. Przycisk nad bronią — w poprzek / z góry w dół, przytrzymaj — wyłącz','Saw: Fire pulls the starter, then hold Fire for throttle. Button above the weapon: across / top down, hold it to switch off'],['Заведи пилу: левой рукой сожми ручку стартера и резко дёрни','Odpal piłę: lewą ręką chwyć uchwyt rozrusznika i mocno szarpnij','Start the saw: grip the starter handle with your left hand and yank it'],['Пила: левой рукой сожми ручку стартера и дёрни. Курок — газ','Piła: lewą ręką chwyć rozrusznik i szarpnij. Spust — gaz','Saw: grab the starter with your left hand and pull. Trigger is throttle'],['Пила заглушена','Piła wyłączona','Saw is off'],['Пила и так заглушена','Piła już jest wyłączona','The saw is already off'],['Заглушить пилу','Wyłącz piłę','Switch off saw'],['Взрыв гранаты','Wybuch granatu','Grenade blast'],['Взрыв бомбы','Wybuch bomby','Bomb blast'],['Тело','Ciało','Body'],['взрывная травма','uraz wybuchowy','blast injury'],['разрыв барабанной перепонки (правое ухо)','pęknięcie błony bębenkowej (prawe ucho)','ruptured eardrum (right ear)'],['разрыв барабанной перепонки (левое ухо)','pęknięcie błony bębenkowej (lewe ucho)','ruptured eardrum (left ear)'],['кровь из уха','krew z ucha','bleeding from the ear'],['взрывная черепно-мозговая травма','wybuchowy uraz czaszkowo-mózgowy','blast traumatic brain injury'],['контузия','kontuzja','blast concussion'],['баротравма лёгких: тяжёлая (взрывное лёгкое)','barotrauma płuc: ciężka (płuco wybuchowe)','lung barotrauma: severe (blast lung)'],['баротравма лёгких','barotrauma płuc','lung barotrauma'],['воздушная эмболия','zator powietrzny','air embolism'],['разрыв кишечника (взрывная травма)','pęknięcie jelita (uraz wybuchowy)','bowel rupture (blast)'],['разрушение тела взрывом','rozerwanie ciała wybuchem','body torn apart by the blast'],['разрушение головы','zniszczenie głowy','head destroyed'],['травматический отрыв: ','urazowa amputacja: ','traumatic amputation: '],['обширные ожоги ','rozległe oparzenia ','extensive burns '],['ожоги ','oparzenia ','burns '],[' степени (~',' stopnia (~',' degree (~'],['% тела)','% ciała)','% of body)'],['копоть на коже','sadza na skórze','soot on the skin'],['осколочные ранения: ','rany odłamkowe: ','fragment wounds: '],['осколочное ранение: ','rana odłamkowa: ','fragment wound: '],[', осколков в теле: ',', odłamków w ciele: ',', fragments retained: '],[', навылет: ',', na wylot: ',', through-and-through: '],['осколочное ранение','rana odłamkowa','fragment wound'],['мелкие осколки','drobne odłamki','small fragments'],['Осколок','Odłamek','Fragment'],['открытый перелом: ','złamanie otwarte: ','open fracture: '],[' (задета артерия)',' (uszkodzona tętnica)',' (artery hit)'],['отломок кости прорвал кожу','odłam kości przebił skórę','bone fragment broke through the skin'],['открытый перелом','złamanie otwarte','open fracture'],['пропил бензопилой','rana od piły spalinowej','chainsaw wound'],['Взрыв','Wybuch','Blast'],
 ['Игра','Gra','Game'],['Управление','Sterowanie','Controls'],['Графика','Grafika','Graphics'],['Громкость','Głośność','Volume'],['Показывать FPS','Pokazuj FPS','Show FPS'],['Геймпад подключён','Kontroler podłączony','Gamepad connected'],['Геймпад отключён','Kontroler odłączony','Gamepad disconnected'],['Геймпад','Kontroler','Gamepad'],['Левый стик','Lewa gałka','Left stick'],['ходьба, нажать — бег','chodzenie, wciśnij — bieg','walk, click — run'],['Правый стик','Prawa gałka','Right stick'],['обзор','rozglądanie','look around'],['огонь, удар, применить','strzał, cios, użyj','fire, strike, apply'],['схватить (держи)','chwyć (trzymaj)','grab (hold)'],['следующее / прошлое оружие','następna / poprzednia broń','next / previous weapon'],['средство аптечки, режим мачете','środek z apteczki, tryb maczety','med kit item, machete mode'],['закрыть окно','zamknij okno','close window'],
 ['Качество','Jakość','Quality'],['Низкое','Niska','Low'],['Среднее','Średnia','Medium'],['Высокое','Wysoka','High'],['Обычное','Zwykła','Normal'],['Разрешение сменится, когда снова войдёшь в VR','Rozdzielczość zmieni się po ponownym wejściu do VR','Resolution changes the next time you enter VR'],['Разрешение','Rozdzielczość','Resolution'],['Авто','Auto','Auto'],['Частота кадров','Liczba klatek','Frame rate'],['Макс.','Maks.','Max'],['Тени','Cienie','Shadows'],['Низкие','Niskie','Low'],['Высокие','Wysokie','High'],['Кровь','Krew','Blood'],['Мало','Mało','Less'],['Много','Dużo','More'],['Расчленение от выстрелов','Odrywanie kończyn od strzałów','Dismemberment from gunshots'],['Мачете режет и отрубает всегда.','Maczeta zawsze tnie i odcina.','The machete always cuts and severs.'],['+ манекен','+ manekin','+ mannequin'],['разрез ','cięcie ','cut '],[' Гц',' Hz',' Hz'],
@@ -616,7 +619,7 @@ function updParticles(dt){DSF++;
  let k=0;const col=!!INST.setColorAt,pxw=2*Math.tan(cam.fov*Math.PI/360)/Math.max(240,rd.domElement.height),cpx=cam.position.x,cpy=cam.position.y,cpz=cam.position.z;
  for(const q of PT){const sp=q.v.length();if(sp>.01)VD.copy(q.v).multiplyScalar(1/sp);else VD.set(0,1,0);const dc=Math.sqrt((q.p.x-cpx)**2+(q.p.y-cpy)**2+(q.p.z-cpz)**2),mn=VR.on?0:dc*pxw*(q.r<3e-4?.45:.8);
   // артериальная струя рисуется сплошной: соседние капли тянутся навстречу друг другу
-  const rv=Math.max(mn,q.r<3e-4?q.r*2.4+.0002:Math.max(q.r,.0009)),hl=q.k===2?Math.max(rv,Math.min(.04,sp*.0095)):rv*(1+Math.min(4,sp*.12));IQ.setFromUnitVectors(UPV,VD);IS.set(rv,hl,rv);IM.compose(q.p,IQ,IS);if(col)INST.setColorAt(k,KCOL[q.k]||KCOL[0]);INST.setMatrixAt(k++,IM)}
+  const rv=Math.max(mn,q.r<3e-4?q.r*1.7+.00012:Math.max(q.r*.72,.00055)),hl=q.k===2?Math.max(rv,Math.min(.04,sp*.0095)):rv*(1+Math.min(4,sp*.12));IQ.setFromUnitVectors(UPV,VD);IS.set(rv,hl,rv);IM.compose(q.p,IQ,IS);if(col)INST.setColorAt(k,KCOL[q.k]||KCOL[0]);INST.setMatrixAt(k++,IM)}
  INST.count=k;INST.instanceMatrix.needsUpdate=true;if(col&&INST.instanceColor)INST.instanceColor.needsUpdate=true}
 function radTex(r,g,b){const c=mkCanvas(64,64),x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba('+r+','+g+','+b+',.85)');gr.addColorStop(.5,'rgba('+r+','+g+','+b+',.35)');gr.addColorStop(1,'rgba('+r+','+g+','+b+',0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
 const MIST_T=radTex(150,12,14),DUST_T=radTex(205,208,212),FLASH_T=radTex(255,214,140),MIST=[];
@@ -637,7 +640,7 @@ function pressOf(f){return f<.15?1:f<.3?1-(f-.15):f<.4?.85-(f-.3)*2.5:f<.5?.6-(f
 
 /* ================= манекены: физическое строение ================= */
 // cr: центр диапазона сустава (сгиб в нужную сторону), cone: половина диапазона
-const SKINHEX='#dcbd9e';
+const SKINHEX='#dcbd9e',SKIN_TONES=[0xfff0e2,0xf2d8c3,0xe2c0a3,0xcda181,0xb18466,0x927057,0x765844];
 const PD=[
  {n:'pelvis',m:9,c:[0,.95,0],h:[.155,.09,.1],sh:[[-.07,0,0,.09],[.07,0,0,.09]],vis:'torso',bl:.019},
  {n:'belly',p:'pelvis',m:6,c:[0,1.12,0],h:[.135,.085,.09],sh:[[-.05,0,0,.088],[.05,0,0,.088]],vis:'torso',j:[0,1.035,0],cone:.45,cr:.15,tw:.4,ax:1,bl:.018},
@@ -747,6 +750,21 @@ function buildGeo(parts){const G={pos:[],uv:[],si:[],sw:[],idx:[],seams:[]};for(
 const BODYGEO={
  torso:buildGeo([[REG.torso,28,.018,(x,y)=>chain(y,[{v:1.035,lo:'pelvis',hi:'belly',w:.045},{v:1.205,lo:'belly',hi:'chest',w:.045}])]]),
  head:buildGeo([[REG.head,22,.012,(x,y)=>chain(y,[{v:1.49,lo:'chest',hi:'head',w:.025}])]])};
+const FACE_SHAPES=[
+ {width:.94,height:1.1,depth:.94,jaw:.9,forehead:.97,jawDepth:.94,foreheadDepth:.98},
+ {width:1.06,height:.96,depth:1.04,jaw:1.18,forehead:1.02,jawDepth:1.05,foreheadDepth:1.02},
+ {width:.9,height:1.02,depth:.92,jaw:.78,forehead:.95,jawDepth:.9,foreheadDepth:.98},
+ {width:1.1,height:.98,depth:1.08,jaw:1.04,forehead:1.12,jawDepth:1.08,foreheadDepth:1.1},
+ {width:1.02,height:1.04,depth:1,jaw:.82,forehead:1.08,jawDepth:.96,foreheadDepth:1.04},
+ {width:.98,height:.94,depth:1.1,jaw:1.12,forehead:.9,jawDepth:1.12,foreheadDepth:.94}
+];
+function shapeHeadGeo(geo,s,N,M){const p=geo.attributes.position;
+ for(let i=0;i<p.count;i++){const y=p.getY(i),t=clamp((y-1.465)/.263,0,1),jaw=s.jaw+(1-s.jaw)*Math.min(1,t/.55),fore=1+(s.forehead-1)*Math.max(0,(t-.55)/.45),depth=t<.55?s.jawDepth+(1-s.jawDepth)*Math.min(1,t/.55):1+(s.foreheadDepth-1)*Math.max(0,(t-.55)/.45);
+  p.setXYZ(i,p.getX(i)*s.width*jaw*fore,1.6+(y-1.6)*s.height,p.getZ(i)*s.depth*depth)}
+ p.needsUpdate=true;geo.computeVertexNormals();const n=geo.attributes.normal;
+ for(let j=0;j<=M;j++){const a=j*(N+1),b=a+N,x=n.getX(a)+n.getX(b),y=n.getY(a)+n.getY(b),z=n.getZ(a)+n.getZ(b),l=Math.hypot(x,y,z)||1;n.setXYZ(a,x/l,y/l,z/l);n.setXYZ(b,x/l,y/l,z/l)}
+ for(let i=0;i<=N;i++){n.setXYZ(i,0,1,0);n.setXYZ(M*(N+1)+i,0,-1,0)}n.needsUpdate=true;return geo}
+const NECK_SKIN_GEO=new THREE.CylinderGeometry(.04,.04,1,16,8);
 for(const sd of['L','R']){
  BODYGEO['arm'+sd]=buildGeo([[REG['arm'+sd],12,.02,(x,y)=>chain(y,[{v:1.15,lo:'la'+sd,hi:'ua'+sd,w:.035},{v:1.445,lo:'ua'+sd,hi:'chest',w:.025,m:.35}])]]);
  BODYGEO['leg'+sd]=buildGeo([[REG['leg'+sd],14,.022,(x,y)=>chain(y,[{v:.48,lo:'ll'+sd,hi:'ul'+sd,w:.035},{v:.89,lo:'ul'+sd,hi:'pelvis',w:.03,m:.4}])],[REG['foot'+sd],12,.02,()=>[['ll'+sd,1]]]])}
@@ -755,9 +773,17 @@ function makeSkin(d){const root=new THREE.Group();scene.add(root);
  const sk=new THREE.Skeleton(bones),c=mkCanvas(ATL,ATL),cg=c.getContext('2d'),bc=mkCanvas(ATL,ATL),g=bc.getContext('2d');cg.drawImage(SKINBASE,0,0);
  let rc=null,rg=null,rtex=null;if(HASFILTER){rc=mkCanvas(256,256);rg=rc.getContext('2d');rg.fillStyle='rgb(148,148,148)';rg.fillRect(0,0,256,256);rtex=new THREE.CanvasTexture(rc);rtex.generateMipmaps=false;rtex.minFilter=THREE.LinearFilter}
  const tex=new THREE.CanvasTexture(c);tex.generateMipmaps=false;tex.minFilter=THREE.LinearFilter;
- const mat=new THREE.MeshStandardMaterial({map:tex,roughness:rtex?1:.55,roughnessMap:rtex,skinning:true}),meshes={};
- for(const k in BODYGEO){const m=new THREE.SkinnedMesh(BODYGEO[k],mat);m.frustumCulled=false;m.castShadow=true;m.receiveShadow=true;root.add(m);m.bind(sk);meshes[k]=m}
- d.skin={root,bones,sk,c,cg,bc,g,rc,rg,rtex,rn:0,tex,mat,meshes,dirty:false,t:0}}
+ const baseColor=new THREE.Color(SKIN_TONES[ri(SKIN_TONES.length)]),mat=new THREE.MeshStandardMaterial({map:tex,color:baseColor,roughness:rtex?1:.55,roughnessMap:rtex,skinning:true}),neckMat=new THREE.MeshStandardMaterial({color:baseColor,roughness:.62}),neckMesh=new THREE.Mesh(NECK_SKIN_GEO,neckMat),meshes={};
+ neckMesh.visible=false;neckMesh.castShadow=true;root.add(neckMesh);
+ for(const k in BODYGEO){let geo=BODYGEO[k];if(k==='head')geo=shapeHeadGeo(geo.clone(),d.faceShape,22,22);
+  const m=new THREE.SkinnedMesh(geo,mat);if(k==='head')m.userData.own=true;m.frustumCulled=false;m.castShadow=true;m.receiveShadow=true;root.add(m);m.bind(sk);meshes[k]=m}
+ d.skin={root,bones,sk,c,cg,bc,g,rc,rg,rtex,rn:0,tex,mat,meshes,baseColor,neckMat,neckStretch:{mesh:neckMesh,chLocal:new CV(0,.15,0),headLocal:new CV(0,-.135,0),a:new CV(),b:new CV(),axis:new V3(0,1,0),dir:new V3()},dirty:false,t:0}}
+function neckStretchUpdate(){for(const d of DOLLS){const n=d.skin&&d.skin.neckStretch;if(!n)continue;
+ const ch=d.P.chest.b,hd=d.P.head.b;ch.pointToWorldFrame(n.chLocal,n.a);hd.pointToWorldFrame(n.headLocal,n.b);
+ n.dir.set(n.b.x-n.a.x,n.b.y-n.a.y,n.b.z-n.a.z);const len=n.dir.length();
+ if(d.headBurst||len<.055||len>.48){n.mesh.visible=false;continue}
+ n.mesh.visible=true;n.dir.multiplyScalar(1/len);n.mesh.position.set((n.a.x+n.b.x)*.5,(n.a.y+n.b.y)*.5,(n.a.z+n.b.z)*.5);
+ const width=Math.max(.56,Math.sqrt(.055/len));n.mesh.quaternion.setFromUnitVectors(n.axis,n.dir);n.mesh.scale.set(width,len,width)}}
 // при отрыве конечности кожа рвётся по суставу, а не тянется резиной
 function splitSkin(d,name){const set=new Set([BI[name]]);for(const df of PD)if(isDesc(df.n,name))set.add(BI[df.n]);
  for(const k in d.skin.meshes){const m=d.skin.meshes[k];let g=m.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,need=false;
@@ -1159,7 +1185,7 @@ const T1=new V3(),T2=new V3(),T3=new V3(),T4=new V3(),QT=new Q4(),EU=new THREE.E
 function rebuildDMesh(){DMESH.length=0;for(const d of DOLLS)for(const k in d.P)for(const m of d.P[k].g.children)if(m.userData.d)DMESH.push(m)}
 function makeDoll(x,z,h){
  const bit=2;
- const d={id:++DSEQ,bit,P:{},C:{},J:{},root:{p:new V3(),q:new Q4()},x,z,h,gy:0,st:'wander',rag:false,alive:true,blood:5,conc:100,pain:0,hr:76,press:1,beat:0,
+ const d={id:++DSEQ,bit,faceShape:FACE_SHAPES[ri(FACE_SHAPES.length)],P:{},C:{},J:{},root:{p:new V3(),q:new Q4()},x,z,h,gy:0,st:'wander',rag:false,alive:true,blood:5,conc:100,pain:0,hr:76,press:1,beat:0,
   wounds:[],legs:[1,1],arms:[1,1],limp:1,lung:false,cardiac:-1,ph:Math.random()*6,spd:0,vx:0,vz:0,tgt:null,tt:0,downT:0,stateT:0,stuck:0,side:Math.random()<.5?-1:1,
   flinch:0,fdir:1,cr:{ph:0,pl:[null,null]},sm:{},smSeed:[],bled:0,cough:rnd(2,4),spasm:1,flail:0,why:'',hits:0,headInj:0,rest:false,deadT:0,mus:1,rise:null,fallT:0,soakT:0,soaked:{},internal:0,pneumo:0,heartT:-1,heartArrest:false,apnea:-1,apneaMax:60,para:'',shots:[],clutch:0,vomit:false,xr:[],org:{},px:[],
   pers:mkPers(),fear:0,knowsGun:false,knowsShot:false,bodyE:null,seesPl:false,aimed:false,lastPl:new V3(),lastPlT:-99,heardP:new V3(),heardT:-99,heardN:0,threatP:cam.position.clone(),lookP:null,lookHold:0,lk:{yaw:0,pitch:0},glT:0,glY:0,glP:0,
@@ -1181,7 +1207,7 @@ function makeDoll(x,z,h){
  syncMeshes(d);return d}
 function removeDoll0(d){try{slFree(d)}catch(e){bugLog('slFree',e)}if(grab&&grab.d===d)grabEnd();vrRelease(d);if(VR.knReady&&KN.s&&KN.s.d===d)knifeOut('drop');for(const k in d.C)world.removeConstraint(d.C[k]);
  for(const k in d.P){world.removeBody(d.P[k].b);scene.remove(d.P[k].g)}
- const s=d.skin;scene.remove(s.root);s.tex.dispose();if(s.rtex)s.rtex.dispose();s.mat.dispose();for(const k in s.meshes)if(s.meshes[k].userData.own)s.meshes[k].geometry.dispose();d.skin=null;
+ const s=d.skin;scene.remove(s.root);s.tex.dispose();if(s.rtex)s.rtex.dispose();s.mat.dispose();if(s.neckMat)s.neckMat.dispose();for(const k in s.meshes)if(s.meshes[k].userData.own)s.meshes[k].geometry.dispose();d.skin=null;
  DOLLS.splice(DOLLS.indexOf(d),1);if(sel===d)sel=null;rebuildDMesh()}
 function isDesc(n,a){let c=PDM[n];while(c&&c.p){if(c.p===a)return true;c=PDM[c.p]}return false}
 
@@ -1540,7 +1566,7 @@ function dripOff(d,w,T){const k=w.part,arm=k[1]==='a',sd=arm?k[2]:(k[2]==='R'||k
 function gush(p,dir,n,s0,s1,cone,v0,v1,k){if(n>=6)try{sndSpurt(p,n)}catch(e){}SDIR.copy(dir).normalize();for(let i=0;i<n;i++){const s=rnd(s0,s1),vol=rnd(v0,v1);runit();TV.copy(SDIR).multiplyScalar(s).addScaledVector(RU,s*cone*Math.random());emit(p,TV,Math.min(.006,Math.cbrt(vol*.2387)),vol,k||0)}}
 // бледность: при кровопотере кожа теряет розовый оттенок и сереет (так видно даже внутреннее кровотечение), у мёртвого — трупная бледность
 function skinTone(d,dt){const s=d.skin;if(!s||!s.mat)return;const f=Math.max(0,1-d.blood/5);let t=clamp((f-.1)/.45,0,1)*.55;if(!d.alive)t=Math.max(t,Math.min(.32,(d.deadT||0)/90));
- d.pal=(d.pal||0)+(t-(d.pal||0))*Math.min(1,dt*.6);const p=d.pal;if(Math.abs(p-(d.palA||0))<.01)return;d.palA=p;s.mat.color.setRGB(1-.2*p,1-.07*p,1+.05*p);s.mat.emissive.setRGB(.045*p,.05*p,.066*p);skinTint(d,p)}
+ d.pal=(d.pal||0)+(t-(d.pal||0))*Math.min(1,dt*.6);const p=d.pal;if(Math.abs(p-(d.palA||0))<.01)return;d.palA=p;const c=s.baseColor;s.mat.color.setRGB(c.r*(1-.2*p),c.g*(1-.07*p),c.b*(1+.05*p));s.mat.emissive.setRGB(.045*p,.05*p,.066*p);skinTint(d,p)}
 function bleed0(d,dt){const ph=d.beat%1,sys=ph<.34;
  for(const w of d.wounds){const P=d.P[w.part],b=w.b||P.b;w.t+=dt;
   let I=w.own?w.rate*Math.max(0,1-w.t/3):w.rate*d.press*(d.capK===undefined?1:d.capK);if(w.plug){w.plugV=Math.min(.006,(w.plugV||0)+I*dt*.7);I*=.3}if(I<.00006)continue;
@@ -1964,14 +1990,14 @@ const SKINBASE=(()=>{const c=mkCanvas(ATL,ATL),g=c.getContext('2d');g.fillStyle=
   g.translate(cx,p[1]);g.scale(rx/m,ry/m);const gr=g.createRadialGradient(0,0,0,0,0,m);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(-m,-m,2*m,2*m);g.restore()}};
  for(const s of[-1,1]){spot(s*.034,1.625,8,8,'rgba(118,76,56,.42)');spot(s*.052,1.583,9,7,'rgba(214,136,118,.2)')}
  spot(0,1.572,5,3,'rgba(128,84,62,.3)');spot(0,1.536,8,4,'rgba(128,86,64,.2)');return c})();
-function makeFace(d){const hg=d.P.head.g,root=new THREE.Group();hg.add(root);const R=rng(d.id*977+13),irm=FIRIS[Math.floor(R()*FIRIS.length)];
+function makeFace(d){const hg=d.P.head.g,root=new THREE.Group();root.scale.set(d.faceShape.width,d.faceShape.height,d.faceShape.depth);hg.add(root);const R=rng(d.id*977+13),irm=FIRIS[Math.floor(R()*FIRIS.length)];
  const F={root,eyes:[],brows:[],p:{},cur:{},gz:{y:0,p:0,ty:0,tp:0,t:0,has:false,w:new V3()},bl:{t:0,next:rnd(1,4)},shut:0,peek:0,startle:0,cough:0,mbl:0,
   deadLid:.04+R()*.3,deadOpen:.2+R()*.45};
  for(const s of[-1,1]){const x=s*.034,zc=headZ(.034,1.622)+.0014-ER,g=new THREE.Group();g.position.set(x,.022,zc);g.rotation.order='YXZ';
   const ir=new THREE.Mesh(GIRIS,irm),pu=new THREE.Mesh(GPUP,FPUP);g.add(new THREE.Mesh(GEYE,FSCL),ir,pu);
   const lu=new THREE.Mesh(GLU,F.lid||(F.lid=FLID.clone())),ll=new THREE.Mesh(GLL,F.lid);lu.position.copy(g.position);ll.position.copy(g.position);root.add(g,lu,ll);F.eyes.push({g,ir,pu,lu,ll,s});
   const bp=new THREE.Group();bp.position.set(x,.0435,headZ(.033,1.6435)+.0012);bp.rotation.y=s*.34;const br=new THREE.Mesh(GBROW,FBROW);bp.add(br);root.add(bp);F.brows.push({bp,br,s})}
- const no=new THREE.Mesh(GNOSE,F.skm||(F.skm=FSKIN.clone()));no.scale.set(.0072,.0145,.0095);no.position.set(0,-.008,headZ(0,1.592)-.0048);root.add(no);F.nose=no;
+ const no=new THREE.Mesh(GNOSE,F.skm||(F.skm=FSKIN.clone()));F.skm.color.copy(d.skin.baseColor);no.scale.set(.0072,.0145,.0095);no.position.set(0,-.008,headZ(0,1.592)-.0048);root.add(no);F.nose=no;
  const mg=new THREE.BufferGeometry(),pos=new Float32Array(10*FM*3),col=new Float32Array(10*FM*3),idx=[];
  for(const[a,b]of[[0,1],[2,3],[4,5],[6,7],[8,9]])for(let j=0;j<FM-1;j++){const v00=a*FM+j,v01=v00+1,v10=b*FM+j,v11=v10+1;idx.push(v00,v10,v01,v01,v10,v11)}
  mg.setAttribute('position',new THREE.BufferAttribute(pos,3));mg.setAttribute('color',new THREE.BufferAttribute(col,3));mg.setIndex(idx);
@@ -2355,7 +2381,21 @@ function bullet(o,dir,W){let org=o.clone(),budget=W.pen*(W.pv?rnd(1-W.pv,1+W.pv)
    if(!r||r.left<3)return;ign=dh.object.userData.d;org=r.p.clone().addScaledVector(dir,.02);budget=r.left;continue}
   if(eh)envHit(eh,dir);return}}
 let grab=null;const hand=new CANNON.Body({mass:0,type:CANNON.Body.KINEMATIC});hand.collisionResponse=false;hand.collisionFilterGroup=0;hand.collisionFilterMask=0;world.addBody(hand);
-function grabStart(){if(grab)return;cam.updateMatrixWorld();RC.setFromCamera(CEN,cam);RC.far=4;const h=RC.intersectObjects(DMESH,false)[0];
+const WORLD_KNIVES=[];
+function knifePropAdd(throwIt,source){if(WORLD_KNIVES.length>=12)knifePropRemove(WORLD_KNIVES[0]);cam.updateMatrixWorld();const p=new V3(),q=new Q4();
+ if(source&&source.grip){source.grip.updateMatrixWorld(true);source.grip.getWorldPosition(p);source.grip.getWorldQuaternion(q);FW.set(0,0,-1).applyQuaternion(q)}
+ else{cam.getWorldDirection(FW);p.copy(cam.position);q.copy(cam.quaternion)}
+ p.addScaledVector(FW,1.1);p.y=Math.max(.2,p.y);
+ const m=KGRP.clone(true);m.visible=true;m.position.copy(p);m.scale.setScalar(1);m.quaternion.copy(q);scene.add(m);
+ const b=new CANNON.Body({mass:.16,linearDamping:.12,angularDamping:.3});b.addShape(new CANNON.Box(new CV(.025,.025,.11)));b.position.set(p.x,p.y,p.z);b.quaternion.set(q.x,q.y,q.z,q.w);
+ if(throwIt)b.velocity.set(FW.x*1.5,FW.y*1.5,FW.z*1.5);world.addBody(b);const o={m,b};WORLD_KNIVES.push(o);return o}
+function knifePropRemove(o){if(!o)return;world.removeBody(o.b);scene.remove(o.m);const i=WORLD_KNIVES.indexOf(o);if(i>=0)WORLD_KNIVES.splice(i,1)}
+function knifePropsSync(){for(const o of WORLD_KNIVES){o.m.position.set(o.b.position.x,o.b.position.y,o.b.position.z);o.m.quaternion.set(o.b.quaternion.x,o.b.quaternion.y,o.b.quaternion.z,o.b.quaternion.w)}}
+function knifePropDrop(source){knifePropAdd(true,source);setW(WI_HAND);toast('Нож')}
+function grabStart(){if(grab)return;if(wi===WI_KNIFE){knifePropDrop();return}cam.updateMatrixWorld();RC.setFromCamera(CEN,cam);RC.far=4;
+ const h=RC.intersectObjects(DMESH,false)[0];let kh=null,ko=null;
+ for(const o of WORLD_KNIVES){const hit=RC.intersectObject(o.m,true)[0];if(hit&&(!kh||hit.distance<kh.distance)){kh=hit;ko=o}}
+ if(ko&&(!h||kh.distance<h.distance)){knifePropRemove(ko);setW(WI_KNIFE);toast('Нож');return}
  try{if(grabPiece(h))return}catch(e){bugLog('grabPiece',e)}if(!h){toast('Подойди ближе к манекену');return}const d=h.object.userData.d,k=h.object.userData.k,b=d.P[k].b;
  const gst=grabStand(d);if(!gst){if(!d.rag)toRag(d,0,0,0);if(d.alive)d.st='held'}hand.position.set(h.point.x,h.point.y,h.point.z);
  const con=new CANNON.PointToPointConstraint(b,b.pointToLocalFrame(new CV(h.point.x,h.point.y,h.point.z)),hand,new CV(0,0,0),gst?GBSOFT[gbKind(k)][0]:1400);world.addConstraint(con);
@@ -2940,14 +2980,15 @@ const VRLEG=['Курок — огонь · хват — схватить (мож
 // кнопки панели (нажимаются лучом руки с оружием и курком): главная страница и страница настроек
 function vrBtns(){const B=[],add=(t,x,y,w,h,fn,on)=>B.push({t,x,y,w,h,fn,on});if(VR.page==='gfx')return gfxVrBtns(B,add);if(VR.page==='med'){add('Up',204,528,140,48,()=>{VR.medS=Math.max(0,(VR.medS||0)-1)});add('Down',354,528,140,48,()=>{if(MEDF.vmore)VR.medS=(VR.medS||0)+1});add('Back',18,600,VPW-36,50,()=>{VR.page='main'});return B}
  if(VR.page==='cfg'){
-  add('Recalibrate Height',18,170,VPW-36,64,()=>vrCalibrateHeight());
+  add('Graphics',18,170,VPW-36,56,()=>{VR.page='gfx'});
   add('Back',18,258,VPW-36,56,()=>{VR.page='main'});
   return B}
  const L=[['Сброс',()=>resetScene()],['Сидя',()=>vrSeat(!VR.sit),()=>VR.sit],
   ['Убрать кровь',()=>{cleanBlood();toast('Кровь убрана')}],['Замедление',()=>vrSlow(),()=>TSC<1],['Рентген',()=>setXr(!XR.on),()=>XR.on],
   [()=>WPN[wi].n,()=>{setW(wi+1);toast(WPN[wi].n)}],['Выйти из VR',()=>{if(VR.ses)VR.ses.end()}]];
  L.forEach((o,i)=>add(o[0],18+(i%3)*161,500+Math.floor(i/3)*56,151,48,o[1],o[2]));
- add('Settings',18,18,112,32,()=>{VR.page='cfg'},false);
+ add('Settings',18,18,VPW-36,52,()=>{VR.page='cfg'},false);
+ add('Spawn',18,82,VPW-36,52,()=>{VR.page='spawn'},false);
  if(WPN[wi].med){let j=0;MEDT.forEach((t,i)=>{if(t.flat)return;add(t.n,18+(j%4)*121,394+Math.floor(j/4)*44,113,38,()=>medSel(i),()=>MED.t===i);j++})}
  add('Отключить ИИ',18,668,231,48,()=>setAI(!AIOFF),()=>AIOFF);add('Невидимка',259,668,232,48,()=>setGhost(!GHOST),()=>GHOST);return B}
 VR.page='main';VR.btns=[];
@@ -3000,11 +3041,12 @@ function vrSurf(b,p,out){if(b.dRef&&b.dRef.sl)try{if(slSurf(b,p,out))return out}
   const qx=C.a.x+ax*t,qy=C.a.y+ay*t,qz=C.a.z+az*t;let dx=p.x-qx,dy=p.y-qy,dz=p.z-qz,l=Math.sqrt(dx*dx+dy*dy+dz*dz);if(l<1e-6){dx=0;dy=1;dz=0;l=1}
   VSP.set(qx+dx/l*C.r,qy+dy/l*C.r,qz+dz/l*C.r);const R=(pk&&skinRb(pk,C.ci,b,VSP))||C.r;const e=Math.abs(l-R);if(e<best){best=e;out.set(qx+dx/l*R,qy+dy/l*R,qz+dz/l*R)}}return out}
 const VSP=new V3();
-function vrGrab(c){if(!VR.on||c.g||c.g2||!c.src||(c===VR.R&&VR.knReady&&KN.s))return;if(c===VR.R&&!WPN[wi].nogun)return;
+function vrGrab(c){if(!VR.on||c.g||c.g2||!c.src||(c===VR.R&&VR.knReady&&KN.s))return;if(c===VR.R&&wi===WI_KNIFE){knifePropDrop(c);return}if(c===VR.R&&!WPN[wi].nogun)return;
  // вторая рука у цевья (у пистолета — у рукояти) — берётся за оружие, а не за манекена: держишь двумя руками
  if(c!==VR.R&&VR.R&&VR.R.ghand&&!WPN[wi].nogun){const ud=GM[wi].userData,k=ud.fore||ud.grip;if(k){k.updateMatrixWorld();k.getWorldPosition(GHA);vrPalm(c,VRp);
   if(VRp.distanceTo(GHA)<(ud.fore?.15:.12)){c.g2={t0:performance.now(),fq:null,w:-1};c.pl.visible=false;vrPulse(c,.35,30);return}}}
- vrPalm(c,VRp);const n=vrNear(VRp);let d,b,far=0;
+ vrPalm(c,VRp);for(const o of WORLD_KNIVES)if(Math.hypot(o.b.position.x-VRp.x,o.b.position.y-VRp.y,o.b.position.z-VRp.z)<.22){knifePropRemove(o);setW(WI_KNIFE);vrPulse(c,.3,25);toast('Нож');return}
+ const n=vrNear(VRp);let d,b,far=0;
  if(n){d=n.d;b=n.s.b}else{if(WPN[wi].hand&&!VR.sit){vrPulse(c,.05,8);return}const h=vrRayHit(c,4);if(!h){vrPulse(c,.12,15);return}d=h.object.userData.d;b=d.P[h.object.userData.k].b;far=h.distance;VRp.copy(h.point)}
  const gst=b.slLoose?null:grabStand(d);if(!gst&&!b.slLoose){if(!d.rag)toRag(d,0,0,0);if(d.alive)d.st='held'}
  const M=vrHandM(c,far,VGM);VGI.copy(M).invert();const so=new V3();
@@ -3113,13 +3155,13 @@ function vrPanel(){if(!VR.on)return;const g=VP.g;g.clearRect(0,0,VPW,VPH);
  for(let i=0;i<VR.btns.length;i++){const B=VR.btns[i];
   if(B.lab){g.textAlign='left';g.textBaseline='alphabetic';g.font='700 15px system-ui,sans-serif';g.fillStyle='#c8ced6';g.fillText(tr(B.lab),18,B.y-8);g.textAlign='center';g.textBaseline='middle';g.font='700 18px system-ui,sans-serif';continue}
   if(!B.fn||!B.w||!B.h)continue;
-  const settings=typeof B.t==='string'&&B.t==='Settings';
+  const navTab=typeof B.t==='string'&&(B.t==='Settings'||B.t==='Spawn');
   const active=typeof B.on==='function'?B.on():false;
-  g.fillStyle=settings?(VR.hover===i?'#d94cff':'#8d35c7'):active?'#3b4652':'#262b32';
-  g.beginPath();rrect(g,B.x,B.y,B.w,B.h,settings?8:10);g.fill();
-  if(settings){g.strokeStyle='#bc5cff';g.lineWidth=3;g.stroke()}
+  g.fillStyle=navTab?(VR.hover===i?'#b04cff':'#792bdb'):active?'#75ff4a':'#39ff14';
+  g.beginPath();rrect(g,B.x,B.y,B.w,B.h,navTab?8:10);g.fill();
+  if(navTab){g.strokeStyle='#c48aff';g.lineWidth=3;g.stroke()}
   const text=typeof B.t==='function'?tr(B.t()):tr(B.t);
-  g.fillStyle='#ffffff';g.fillText(text,B.x+B.w/2,B.y+B.h/2+1)}
+  g.fillStyle=navTab?'#ffffff':'#061000';g.fillText(text,B.x+B.w/2,B.y+B.h/2+1)}
  VP.tex.needsUpdate=true
 }
 
@@ -3567,18 +3609,18 @@ function bodyState(d,dt,fit){const e=d.bodyE,P=d.pers;
 // бледность: осколки разорванной головы, нос и веки бледнеют вместе с телом
 const SKC0=new THREE.Color(SKINHEX),LDC0=new THREE.Color(0xc39d80),KTC=new THREE.Color();
 function skinTint(d,p){const r=1-.2*p,g=1-.07*p,b=1+.05*p,s=d.skin;if(!s)return;
- if(s.fragM){s.fragM.color.setRGB(r,g,b);s.fragM.emissive.setRGB(.045*p,.05*p,.066*p)}
- const F=d.face;if(F){KTC.setRGB(r,g,b);if(F.skm){F.skm.color.copy(SKC0).multiply(KTC);F.skm.emissive.setRGB(.045*p,.05*p,.066*p)}if(F.lid){F.lid.color.copy(LDC0).multiply(KTC);F.lid.emissive.setRGB(.045*p,.05*p,.066*p)}}}
+ if(s.fragM){s.fragM.color.setRGB((s.baseColor?.r||1)*r,(s.baseColor?.g||1)*g,(s.baseColor?.b||1)*b);s.fragM.emissive.setRGB(.045*p,.05*p,.066*p)}
+ const F=d.face;if(F){KTC.setRGB(r,g,b);if(F.skm){F.skm.color.copy(s.baseColor||SKC0).multiply(KTC);F.skm.emissive.setRGB(.045*p,.05*p,.066*p)}if(F.lid){F.lid.color.copy(LDC0).multiply(KTC);F.lid.emissive.setRGB(.045*p,.05*p,.066*p)}}}
 VR.knReady=true;
 
 // след ножа на коже — разрез: продолговатое пятно вдоль поперечника клинка и тёмная щель (у пули — круглая дырка)
 function knifeMark(d,k,w,lp,hl,len){const c=PDM[k].c,rp=new V3(lp.x+c[0],lp.y+c[1],lp.z+c[2]),key=regionOf(k,rp),R=REG[key];if(!R||R.ax!=='y'){woundMark(d,k,w,lp,false);return}
  const co=regCoord(R,rp),c2=regCoord(R,rp.clone().add(new V3(hl.x,hl.y,hl.z).multiplyScalar(.01)));let dx=c2.x-co.x,dy=c2.y-co.y;const rw=R.rect[2];if(dx>rw/2)dx-=rw;if(dx<-rw/2)dx+=rw;
- const ang=(Math.abs(dx)+Math.abs(dy)<1e-6)?0:Math.atan2(dy/co.pv,dx/co.pu),seed=ri(1e6),sx=co.pu/co.pv,L=len*co.pv;
- rpaint(d,R,co.x,L*sx+6,(g,o)=>{g.save();g.translate(co.x+o,co.y);g.scale(sx,1);g.rotate(ang);
-  g.fillStyle='rgba(140,6,12,.82)';g.beginPath();g.ellipse(0,0,L*.72,Math.max(1.6,L*.24),0,0,TAU);g.fill();
-  g.fillStyle='rgba(96,0,6,.95)';g.beginPath();g.ellipse(0,0,L*.56,Math.max(1,L*.11),0,0,TAU);g.fill();
-  const G=rng(seed);g.fillStyle='rgba(120,4,10,.85)';for(let i=0;i<3;i++){const e=(G()<.5?-1:1)*L*(.6+G()*.25);g.beginPath();g.arc(e,(G()-.5)*L*.2,.6+G()*.9,0,TAU);g.fill()}g.restore()});
+ const ang=(Math.abs(dx)+Math.abs(dy)<1e-6)?0:Math.atan2(dy/co.pv,dx/co.pu),seed=ri(1e6),G=rng(seed),sx=co.pu/co.pv,L=len*co.pv,wx=.62+G()*.2,wy=.7+G()*.6,skew=(G()-.5)*L*.18;
+ rpaint(d,R,co.x,L*sx*1.5+6,(g,o)=>{g.save();g.translate(co.x+o,co.y);g.scale(sx,1);g.rotate(ang);
+  g.fillStyle='rgba(140,6,12,.82)';g.beginPath();g.ellipse(skew,0,L*wx,Math.max(1.6,L*.24*wy),0,0,TAU);g.fill();
+  g.fillStyle='rgba(96,0,6,.95)';g.beginPath();g.ellipse(skew*.35,0,L*wx*.78,Math.max(1,L*.11*wy),0,0,TAU);g.fill();
+  g.fillStyle='rgba(120,4,10,.85)';for(let i=0,n=2+Math.floor(G()*3);i<n;i++){const e=(G()<.5?-1:1)*L*(.55+G()*.32);g.beginPath();g.arc(e,(G()-.5)*L*.24,.6+G()*.9,0,TAU);g.fill()}g.restore()});
  const H=d.holes||(d.holes=[]);H.push({R:key,th:co.th,t:co.t,slit:true,ang,len,seed});if(H.length>40)H.shift();d.skin.dirty=true;
  w.R=key;w.th=co.th;w.pt=co.t;w.brad=.0045;w.bseed=seed;w.bgr=1;addFlow(d,w,key,co.th,co.t,.011*rnd(.85,1.1))}
 
@@ -6073,7 +6115,7 @@ function lacAt(g,h){const R=REG[h.R];if(!R)return;const co=coAt(R,h.th,h.t),r=R.
 
 // ---- голова: отёк («шишка») и вдавление (перелом от бойка молотка) — сетка головы делается подробнее и деформируется ----
 function headHi(d){const m=d.skin&&d.skin.meshes.head;if(!m||d.headBurst||d.sl)return null;if(m.userData.hi)return m.geometry;
- const g=buildGeo([[REG.head,60,.0055,(x,y)=>chain(y,[{v:1.49,lo:'chest',hi:'head',w:.025}])]]);g.userData.N=60;g.userData.M=Math.max(4,Math.ceil(Math.abs(REG.head.t1-REG.head.t0)/.0055));
+ const g=buildGeo([[REG.head,60,.0055,(x,y)=>chain(y,[{v:1.49,lo:'chest',hi:'head',w:.025}])]]);g.userData.N=60;g.userData.M=Math.max(4,Math.ceil(Math.abs(REG.head.t1-REG.head.t0)/.0055));shapeHeadGeo(g,d.faceShape,g.userData.N,g.userData.M);
  g.userData.n0=Float32Array.from(g.attributes.normal.array);m.geometry=g;m.userData.own=true;m.userData.hi=true;return g}
 function swell(d,rp,rad,amp,crisp){if(!d.alive&&amp>0)return;const g=headHi(d);if(!g)return;const p=g.attributes.position,n0=g.userData.n0,R2=rad*rad*4;
  for(let i=0;i<p.count;i++){const dx=p.getX(i)-rp.x,dy=p.getY(i)-rp.y,dz=p.getZ(i)-rp.z,r2=dx*dx+dy*dy+dz*dz;if(r2>R2)continue;const r=Math.sqrt(r2)/rad;
@@ -7697,9 +7739,28 @@ const setWNoWeapons=setW;setW=function(i){setWNoWeapons(i===WI_KNIFE?WI_KNIFE:WI
 setW(WI_HAND);
 const shootNoWeapons=shoot;shoot=function(){if(wi===WI_KNIFE)shootNoWeapons();else{trig=false;trigNew=false}};
 $('bSpawnNpc').onclick=()=>{spawnDoll();toast('+ Манекен')};
-$('bSpawnKnife').onclick=()=>{setW(WI_KNIFE);toast('Нож')};
+$('bSpawnKnife').onclick=()=>{knifePropAdd(false);toast('Нож')};
+const frameKnifePropSync=frame;frame=function(rdt,dt){frameKnifePropSync(rdt,dt);knifePropsSync()};
+const frameNeckStretch=frame;frame=function(rdt,dt){frameNeckStretch(rdt,dt);neckStretchUpdate()};
 GM.forEach(g=>g.visible=false);GUN.visible=false;MGRP.visible=false;HGRP.visible=false;FIST.visible=false;
 const vrBtnsNoWeapons=vrBtns;vrBtns=function(){return vrBtnsNoWeapons().filter(b=>typeof b.t!=='function')};
+const vrBtnsBeforeSpawn=vrBtns;vrBtns=function(){
+ if(VR.page==='main')return[
+  {t:'Settings',x:18,y:18,w:VPW-36,h:52,fn:()=>{VR.page='cfg'}},
+  {t:'Spawn',x:18,y:82,w:VPW-36,h:52,fn:()=>{VR.page='spawn'}}
+ ];
+ if(VR.page==='cfg')return[
+  {t:'Graphics',x:18,y:170,w:VPW-36,h:56,fn:()=>{VR.page='gfx'}},
+  {t:'Back',x:18,y:310,w:VPW-36,h:56,fn:()=>{VR.page='main'}}
+ ];
+ if(VR.page==='spawn')return[
+  {lab:'Spawn',y:170},
+  {t:'Spawn NPC',x:18,y:190,w:VPW-36,h:56,fn:()=>{spawnDoll();toast('+ Манекен')}},
+  {t:'Spawn Knife',x:18,y:260,w:VPW-36,h:56,fn:()=>{knifePropAdd(false);toast('Нож')}},
+  {t:'Back',x:18,y:600,w:VPW-36,h:50,fn:()=>{VR.page='main'}}
+ ];
+ return vrBtnsBeforeSpawn();
+};
 applyLang();
 rd.setAnimationLoop(loop);
 })();

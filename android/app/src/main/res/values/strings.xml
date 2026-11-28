@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Ragdoll Rampage VR</string>
+    <string name="browser_missing">Install a browser that supports WebXR, such as Meta Quest Browser.</string>
+</resources>
