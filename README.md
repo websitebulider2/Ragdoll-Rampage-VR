@@ -18,10 +18,10 @@ The site is already set up to deploy from the repository's `main` branch:
 
 1. Open **Settings → Pages** in this repository.
 2. Under **Build and deployment**, set **Source** to **GitHub Actions** and save.
-3. Open the **Actions** tab and run **Deploy static site to GitHub Pages** with **Run workflow**. Future pushes to `main` deploy automatically.
+3. Open the **Actions** tab and run **Deploy static site to GitHub Pages** with **Run workflow**, selecting `main`. Repeat this step after future changes to publish them.
 4. Wait for the workflow to succeed. The permanent public URL will be <https://websitebulider2.github.io/Ragdoll-Rampage-VR/>.
 
-The deployment workflow publishes the root `index.html`; its CSS and game code are inline, and its Three.js and Cannon.js libraries load from CDNJS. The Pages site is hosted by GitHub and does not depend on Codespaces or your computer staying online.
+The deployment workflow publishes `android/index.html`; its CSS and game code are inline, and its Three.js and Cannon.js libraries load from CDNJS. The Pages site is hosted by GitHub and does not depend on Codespaces or your computer staying online.
 
 ## Open on a Quest headset
 

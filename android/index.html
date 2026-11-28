@@ -160,6 +160,8 @@ const SRC0=(()=>{try{return'<!DOCTYPE html>\n'+document.documentElement.outerHTM
 const VR={on:false,loading:false,sup:false,base:null,cur:null,M:null,ses:null,C:[],R:null,L:null,turnA:true,align:0,dist:0,lx:null,lz:null,hm:0,msg:'',msgT:0,panel:false,yT:-1,yDone:false,local:false,eye:0,gz:.03,sit:false,seat:0,hover:-1,bT:-1,bDone:false,loadCanvas:null,loadCtx:null,loadTexture:null,loadMesh:null};
 const $=id=>document.getElementById(id);
 // v65: настройки графики и звука (сохраняются на этом устройстве)
+const NS={bright:100,hand:0,snd:true,npc:0,knife:0,gore:3},NSK='wince.menu.v1';try{Object.assign(NS,JSON.parse(localStorage.getItem(NSK)||'{}'))}catch(e){}
+const HANDC=[['#f4f4f4','#e6e6e6','#c9c9c9'],['#a9a9a9','#8f8f8f','#6f6f6f'],['#2b2b2e','#1d1d20','#101012']];
 const GFX={res:0,fps:0,sh:-1,vsh:2,vres:.9,hz:0,blood:1,gore:true,vol:1,show:false},GK='wince.gfx.v1';try{const s=JSON.parse(localStorage.getItem(GK)||'null');if(s&&typeof s==='object')for(const k in GFX)if(typeof s[k]===typeof GFX[k])GFX[k]=s[k]}catch(e){}
 
 /* ================= языки: русский / польский / английский ================= */
@@ -2443,7 +2445,7 @@ function grabEnd(){if(!grab)return;world.removeConstraint(grab.con);const d=grab
 
 /* ================= звук ================= */
 let AC=null;const NB={};
-function acOut(a){if(!a.__out){const c=a.createDynamicsCompressor();c.threshold.value=-6;c.knee.value=6;c.ratio.value=12;c.attack.value=.003;c.release.value=.15;const mg=a.createGain();mg.gain.value=GFX.vol;c.connect(mg);const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=22000;lp.Q.value=.5;mg.connect(lp);lp.connect(a.destination);a.__lp=lp;a.__mg=mg;a.__out=c}return a.__out}
+function acOut(a){if(!a.__out){const c=a.createDynamicsCompressor();c.threshold.value=-6;c.knee.value=6;c.ratio.value=12;c.attack.value=.003;c.release.value=.15;const mg=a.createGain();mg.gain.value=NS.snd?GFX.vol:0;c.connect(mg);const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=22000;lp.Q.value=.5;mg.connect(lp);lp.connect(a.destination);a.__lp=lp;a.__mg=mg;a.__out=c}return a.__out}
 function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(AC)try{sndInit(AC)}catch(e){bugLog('snd',e)}}if(AC&&AC.state==='suspended')AC.resume();return AC}
 function noise(dur,f,gain,pw,type){const a=AC;if(!a)return;const key=dur+'_'+pw;let buf=NB[key];
  if(!buf){const n=Math.max(1,a.sampleRate*dur|0);buf=NB[key]=a.createBuffer(1,n,a.sampleRate);const ch=buf.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/n,pw)}
@@ -2699,7 +2701,7 @@ function handTilt(a){VRC.htilt=a;vrSave();hTiltSet();if(VR.knReady)knifeAttach()
 // холст руки — обычный (не на видеокарте): маленький, рисуется часто, и так он не теряет содержимое
 // свой участок текстуры для каждой части руки: ладонь — левая половина холста, фаланги — клетки справа
 function hUV(geo,x0,y0,w,h){const g=geo.clone(),uv=g.attributes.uv,ix=1.5/HW,iy=1.5/HH;for(let i=0;i<uv.count;i++)uv.setXY(i,x0+ix+uv.getX(i)*(w-2*ix),y0+iy+uv.getY(i)*(h-2*iy));uv.needsUpdate=true;return g}
-function handSkinPaint(g){g.clearRect(0,0,HW,HH);const grad=g.createLinearGradient(0,0,0,HH);grad.addColorStop(0,'#d4a18a');grad.addColorStop(.52,HSKIN);grad.addColorStop(1,'#bd8067');g.fillStyle=grad;g.fillRect(0,0,HW,HH);
+function handSkinPaint(g){g.clearRect(0,0,HW,HH);const grad=g.createLinearGradient(0,0,0,HH);const HC=HANDC[NS.hand]||HANDC[0];grad.addColorStop(0,HC[0]);grad.addColorStop(.52,HC[1]);grad.addColorStop(1,HC[2]);g.fillStyle=grad;g.fillRect(0,0,HW,HH);
  for(let i=0;i<260;i++){const x=(i*73+19)%HW,y=(i*47+11)%HH;g.fillStyle=i%2?'rgba(91,53,40,.11)':'rgba(255,222,199,.13)';g.fillRect(x,y,1+(i%3===0),1)}
  g.save();g.lineCap='round';g.lineWidth=1.3;g.strokeStyle='rgba(91,52,40,.2)';
  for(const [a,b,c,d,e,f] of [[13,71,35,57,59,68],[19,91,47,80,74,89],[24,111,51,101,83,111],[47,34,65,41,88,37]]){g.beginPath();g.moveTo(a,b);g.quadraticCurveTo(c,d,e,f);g.stroke()}
@@ -3008,8 +3010,8 @@ function vrBlock(){if(!VR.on)return;MFR++;const L=blkList();
 const LZ=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V3(0,0,0),new V3(0,0,-1)]),new THREE.LineBasicMaterial({color:0x39ff88,transparent:true,opacity:1,depthWrite:false}));LZ.visible=false;LZ.renderOrder=7;
 const LDOT=new THREE.Sprite(new THREE.SpriteMaterial({map:radTex(57,255,136),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));LDOT.visible=false;scene.add(LDOT);
 // Черная панель парит над ногтем указательного пальца, в альбомной ориентации.
-const VPW=512,VPH=860,VP={c:mkCanvas(VPW,VPH)};VP.g=VP.c.getContext('2d');VP.tex=new THREE.CanvasTexture(VP.c);VP.tex.minFilter=THREE.LinearFilter;VP.tex.generateMipmaps=false;
-VP.m=new THREE.Mesh(new THREE.PlaneGeometry(.36,.192),new THREE.MeshBasicMaterial({map:VP.tex,alphaTest:.5}));VP.m.position.set(.025,.055,.02);VP.m.rotation.x=-.95;VP.m.renderOrder=6;
+const VPW=1024,VPH=560,VP={c:mkCanvas(VPW,VPH)};VP.g=VP.c.getContext('2d');VP.tex=new THREE.CanvasTexture(VP.c);VP.tex.minFilter=THREE.LinearFilter;VP.tex.generateMipmaps=false;
+VP.m=new THREE.Mesh(new THREE.PlaneGeometry(.46,.46*560/1024),new THREE.MeshBasicMaterial({map:VP.tex,alphaTest:.5}));VP.m.position.set(0,.2,-.1);VP.m.rotation.x=-1;VP.m.renderOrder=6;
 // настройки VR (сохраняются в браузере шлема)
 const VRC={turn:30,speed:1,dir:'head',laser:true,lefty:false,hap:true,kgrip:3,htilt:30};try{Object.assign(VRC,JSON.parse(localStorage.getItem('ragdollLab.vr.v1')||'{}'))}catch(e){}
 function vrSave(){try{localStorage.setItem('ragdollLab.vr.v1',JSON.stringify(VRC))}catch(e){}}
@@ -3137,7 +3139,7 @@ function vrHands(){for(const c of VR.C){if(!c.src||c.g||c.g2||(c===VR.R&&((VR.kn
  if(n!==c.near||f!==c.far){if(n&&!c.near)vrPulse(c,.08,10);c.near=n;c.far=f;c.model.userData.b.material=n||f?HMATH:HMAT}}}
 function vrLaser(){const R=VR.R;if(!R||!R.src||!R.ray.visible){LDOT.visible=false;VR.hover=-1;return}R.ray.updateMatrixWorld(true);VRp.setFromMatrixPosition(R.ray.matrixWorld);VRd.set(0,0,-1).transformDirection(R.ray.matrixWorld);RC.set(VRp,VRd);RC.far=40;let dist=40,pt=null;
  let hv=-1;if(VR.btns.length&&VP.m.parent&&VP.m.visible&&!(VR.L&&VR.L.g2)){VP.m.updateMatrixWorld();VP.m.material.side=THREE.DoubleSide;const ph=RC.intersectObject(VP.m,false)[0];VP.m.material.side=THREE.FrontSide;
-  if(ph&&ph.distance<1.5&&ph.uv){const px=ph.uv.x*VPW,py=(1-ph.uv.y)*VPH;hv=-2;for(let i=0;i<VR.btns.length;i++){const B=VR.btns[i];if(B.fn&&px>=B.x&&px<=B.x+B.w&&py>=B.y&&py<=B.y+B.h){hv=i;break}}
+  if(ph&&ph.distance<1.5&&ph.uv){const px=ph.uv.x*VPW,py=(1-ph.uv.y)*VPH;VR.hpx=px;hv=-2;for(let i=0;i<VR.btns.length;i++){const B=VR.btns[i];if(B.fn&&px>=B.x&&px<=B.x+B.w&&py>=B.y&&py<=B.y+B.h){hv=i;break}}
    LZ.visible=true;LZ.scale.set(1,1,Math.max(.02,ph.distance));LDOT.visible=true;LDOT.position.copy(ph.point).addScaledVector(VRd,-.004);LDOT.scale.set(.018,.018,.018)}}
  if(hv!==VR.hover){if(hv>=0)vrPulse(R,.08,8);VR.hover=hv;vrPanel()}VR.lzP=hv!==-1;if(VR.lzP){LZ.position.set(0,0,0);LZ.quaternion.set(0,0,0,1)}else{if(VR.muz){LZ.position.copy(VR.muz);if(VR.mq)LZ.quaternion.copy(VR.mq)}aimRay(VRp,VRd);RC.set(VRp,VRd)}if(hv!==-1){trig=false;return}
  if(!VRC.laser||WPN[wi].nogun){LZ.visible=false;LDOT.visible=false;return}LZ.visible=true;
@@ -3186,21 +3188,29 @@ function vrSlow(){TSC=TSC<1?1:.25;$('bSlow').classList.toggle('on',TSC<1);toast(
 // поставить игрока в точку старта лицом вперёд (после сброса)
 function vrRecenter(x,z,yaw){cam.getWorldDirection(VRd);vrTurn(yaw-Math.atan2(-VRd.x,-VRd.z));vrMove(x-cam.position.x,0,z-cam.position.z);VR.lx=VR.lz=null}
 function rrect(g,x,y,w,h,r){g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+// ===== новое меню: чёрная панель, неоновые вкладки, мелкие неон-голубые частицы =====
+const NU={P:[],t:0,spr:null};
+(function(){const c=mkCanvas(32,32),g=c.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(210,250,255,1)');gr.addColorStop(.25,'rgba(70,205,255,.85)');gr.addColorStop(.6,'rgba(20,130,255,.25)');gr.addColorStop(1,'rgba(0,80,255,0)');g.fillStyle=gr;g.fillRect(0,0,32,32);NU.spr=c;
+ for(let i=0;i<120;i++)NU.P.push({x:Math.random()*VPW,y:Math.random()*VPH,r:2.5+Math.random()*5,vx:(Math.random()-.5)*10,vy:(Math.random()-.5)*10,ph:Math.random()*6.28,sp:.6+Math.random()*1.6})})();
+function nuStep(dt){for(const p of NU.P){p.x+=p.vx*dt;p.y+=p.vy*dt;p.ph+=p.sp*dt;if(p.x<-8)p.x=VPW+8;if(p.x>VPW+8)p.x=-8;if(p.y<-8)p.y=VPH+8;if(p.y>VPH+8)p.y=-8}}
 function vrPanel(){if(!VR.on)return;const g=VP.g;g.clearRect(0,0,VPW,VPH);
- g.fillStyle='#0b0d10';g.beginPath();rrect(g,0,0,VPW,VPH,26);g.fill();
- VR.btns=vrBtns();
- g.textAlign='center';g.textBaseline='middle';g.font='800 22px system-ui,sans-serif';
+ g.save();g.fillStyle='#000';g.beginPath();rrect(g,0,0,VPW,VPH,34);g.fill();g.clip();
+ for(const p of NU.P){g.globalAlpha=.35+.65*(.5+.5*Math.sin(p.ph));const d=p.r*2;g.drawImage(NU.spr,p.x-p.r,p.y-p.r,d,d)}g.globalAlpha=1;
+ const ln=g.createLinearGradient(0,0,VPW,0);ln.addColorStop(0,'rgba(150,70,255,.95)');ln.addColorStop(1,'rgba(150,70,255,.1)');g.fillStyle=ln;g.shadowColor='#a83cff';g.shadowBlur=16;g.fillRect(0,100,VPW,6);g.shadowBlur=0;
+ VR.btns=vrBtns();g.textAlign='center';g.textBaseline='middle';
  for(let i=0;i<VR.btns.length;i++){const B=VR.btns[i];
-  if(B.lab){g.textAlign='left';g.textBaseline='alphabetic';g.font='700 15px system-ui,sans-serif';g.fillStyle='#c8ced6';g.fillText(tr(B.lab),18,B.y-8);g.textAlign='center';g.textBaseline='middle';g.font='700 18px system-ui,sans-serif';continue}
-  if(!B.fn||!B.w||!B.h)continue;
-  const navTab=typeof B.t==='string'&&(B.t==='Settings'||B.t==='Spawn');
-  const active=typeof B.on==='function'?B.on():false;
-  g.fillStyle=navTab?(VR.hover===i?'#b04cff':'#792bdb'):active?'#75ff4a':'#39ff14';
-  g.beginPath();rrect(g,B.x,B.y,B.w,B.h,navTab?8:10);g.fill();
-  if(navTab){g.strokeStyle='#c48aff';g.lineWidth=3;g.stroke()}
-  const text=typeof B.t==='function'?tr(B.t()):tr(B.t);
-  g.fillStyle=navTab?'#ffffff':'#061000';g.fillText(text,B.x+B.w/2,B.y+B.h/2+1)}
- VP.tex.needsUpdate=true
+  if(B.lab){g.font='800 22px Arial,system-ui,sans-serif';g.textAlign='left';g.fillStyle='#9fdcff';g.shadowColor='#2fb4ff';g.shadowBlur=8;g.fillText(B.lab,B.x,B.y);g.shadowBlur=0;g.textAlign='center';continue}
+  if(!B.w||!B.h)continue;const hv=VR.hover===i;
+  if(B.slider){const cy=B.y+B.h/2,x0=B.x+16,x1=B.x+B.w-16,v=B.val,kx=x0+(x1-x0)*v/100;g.save();g.lineCap='round';g.lineWidth=8;g.strokeStyle='rgba(47,170,255,.3)';g.beginPath();g.moveTo(x0,cy);g.lineTo(x1,cy);g.stroke();
+   g.shadowColor='#2fb4ff';g.shadowBlur=14;g.strokeStyle='#2aa8ff';g.beginPath();g.moveTo(x0,cy);g.lineTo(kx,cy);g.stroke();g.fillStyle=hv?'#ffffff':'#bfeaff';g.beginPath();g.arc(kx,cy,15,0,TAU);g.fill();g.restore();
+   g.font='900 26px Arial,system-ui,sans-serif';g.textAlign='left';g.fillStyle='#22ee3a';g.fillText(String(v),B.x+B.w+18,cy+1);g.textAlign='center';continue}
+  const act=typeof B.on==='function'&&B.on(),rad=B.h/2;
+  g.save();g.beginPath();rrect(g,B.x,B.y,B.w,B.h,rad);g.fillStyle=act?(B.tab?'rgba(95,30,175,.55)':'rgba(20,90,170,.5)'):'#000';g.fill();
+  g.shadowColor=B.tab?'#b43cff':'#2fb4ff';g.shadowBlur=hv||act?26:14;g.strokeStyle=B.tab?(hv?'#c868ff':'#9a30ff'):(hv?'#7fd8ff':'#2aa8ff');g.lineWidth=B.tab?(act?6:4.5):(act?4:3);g.stroke();g.shadowBlur=0;
+  g.strokeStyle=B.tab?'#e6b6ff':'#bfeaff';g.lineWidth=1.4;g.globalAlpha=.8;g.beginPath();rrect(g,B.x,B.y,B.w,B.h,rad);g.stroke();g.restore();
+  g.font='900 '+(B.fs||(B.tab?34:24))+'px "Arial Black",Arial,system-ui,sans-serif';g.fillStyle='#22ee3a';g.shadowColor='#14c82a';g.shadowBlur=hv?12:5;
+  g.fillText(tr(typeof B.t==='function'?B.t():B.t).toUpperCase(),B.x+B.w/2,B.y+B.h/2+2);g.shadowBlur=0}
+ g.restore();VP.tex.needsUpdate=true
 }
 
 function vrLoadScreen(progress){
@@ -6990,7 +7000,7 @@ function gfxRes(){if(VR.on)return;const dpr=window.devicePixelRatio||1;const pr=
 function gfxShadow(){let on=true,sz;if(VR.on){const v=GFX.vsh;if(v===0)on=false;sz=v===1?512:1024}else{const v=GFX.sh<0?(GFXC?1:2):GFX.sh;if(v===0)on=false;sz=v===1?1024:2048}
  if(sun.castShadow!==on)sun.castShadow=on;if(on&&sun.shadow.mapSize.x!==sz){if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}sun.shadow.mapSize.set(sz,sz)}}
 function gfxHz(){try{const s=VR.ses;if(!VR.on||!s||!GFX.hz||!s.updateTargetFrameRate||!s.supportedFrameRates)return;if([...s.supportedFrameRates].indexOf(GFX.hz)<0)return;const p=s.updateTargetFrameRate(GFX.hz);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
-function gfxVol(){if(AC&&AC.__mg)AC.__mg.gain.value=GFX.vol}
+function gfxVol(){if(AC&&AC.__mg)AC.__mg.gain.value=NS.snd?GFX.vol:0}
 function gfxApply(){gfxRes();gfxShadow();gfxVol();const f=$('fps');if(f)f.style.display=GFX.show&&!VR.on?'block':'none';for(const d of DOLLS)if(d.sl)slFlesh(d)}
 const GFXF={n:0,t:performance.now(),lt:0,acc:0};
 // ограничение частоты кадров без шлема: копим время, рисуем, когда набрался интервал (на 90/120 Гц экранах тоже ровно 30 или 60 в среднем)
@@ -7121,7 +7131,7 @@ const DEAF={t:0,tin:null};
 function deafen(k){const a=AC;if(!a||!a.__lp)return;k=clamp(k,0,1);if(k<.05)return;const t=a.currentTime,lp=a.__lp.frequency,f0=Math.max(260,3800*(1-k)+260),dur=2+k*8;
  lp.cancelScheduledValues(t);lp.setValueAtTime(f0,t);lp.exponentialRampToValueAtTime(Math.max(f0+1,7000),t+dur*.75);lp.exponentialRampToValueAtTime(22000,t+dur);
  try{const o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain();o.frequency.value=3800+Math.random()*500;o2.frequency.value=o.frequency.value*1.007;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035*k,t+.08);
-  g.gain.setValueAtTime(.035*k,t+dur*.3);g.gain.exponentialRampToValueAtTime(.0005,t+dur*1.1);const gv=a.createGain();gv.gain.value=GFX.vol===undefined?1:GFX.vol;o.connect(g);o2.connect(g);g.connect(gv);gv.connect(a.destination);o.start(t);o2.start(t);o.stop(t+dur*1.15);o2.stop(t+dur*1.15)}catch(e){}
+  g.gain.setValueAtTime(.035*k,t+dur*.3);g.gain.exponentialRampToValueAtTime(.0005,t+dur*1.1);const gv=a.createGain();gv.gain.value=NS.snd?(GFX.vol===undefined?1:GFX.vol):0;o.connect(g);o2.connect(g);g.connect(gv);gv.connect(a.destination);o.start(t);o2.start(t);o.stop(t+dur*1.15);o2.stop(t+dur*1.15)}catch(e){}
  DEAF.t=Math.max(DEAF.t,dur)}
 
 /* ================= v66: взрыв — свет, огонь, дым, копоть, осколки, взрывная травма ================= */
@@ -7820,6 +7830,55 @@ const vrBtnsBeforeSpawn=vrBtns;vrBtns=function(){
  ];
  return vrBtnsBeforeSpawn();
 };
+// ===== вкладки: Settings, Spawn, Gore, Update Log (пустая) =====
+const NPCT=['Still','Armed'],KNT=[{n:'Kitchen',t:0xffffff,l:.95},{n:'Combat',t:0x4c505a,l:1.3},{n:'Gold',t:0xffd24a,l:.75}],HCN=['White','Mix','Black'],GN=['None','Low','Mild','High'];
+function nsSave(){try{localStorage.setItem(NSK,JSON.stringify(NS))}catch(e){}}
+function setBright(v){NS.bright=v;const k=.12+.88*v/100;rd.toneMappingExposure=k;scene.background.setRGB(.941*k,.941*k,.941*k);nsSave()}
+function setHand(i){NS.hand=i;nsSave();try{handsClean()}catch(e){}}
+function setSnd(on){NS.snd=!!on;nsSave();try{gfxVol()}catch(e){}}
+let NOSTAIN=false;
+function goreSet(i){NS.gore=clamp(i,0,3);nsSave();goreApply()}
+function goreApply(){const L=NS.gore;GFX.blood=[0,.35,1,1.6][L];GFX.gore=L>=3;NOSTAIN=L<=1}
+const paint0_m=paint;paint=function(){if(NOSTAIN)return;return paint0_m.apply(this,arguments)};
+const rpaint0_m=rpaint;rpaint=function(){if(NOSTAIN)return;return rpaint0_m.apply(this,arguments)};
+const bzPush0_m=bzPush;bzPush=function(){if(NOSTAIN)return;return bzPush0_m.apply(this,arguments)};
+// ножи: три вида (цвет клинка; у брошенного ножа ещё и длина)
+const KMAT0=new Map();
+function knifeLook(){const T=KNT[NS.knife];KGRP.traverse(o=>{if(!o.isMesh||o===KCOAT||o.parent===KCOAT)return;const m=o.material;if(!m||Array.isArray(m)||!m.color||m.map)return;if(!KMAT0.has(m))KMAT0.set(m,m.color.clone());m.color.copy(KMAT0.get(m)).multiply(new THREE.Color(T.t))})}
+function knSel(d){NS.knife=(NS.knife+d+KNT.length)%KNT.length;nsSave();try{knifeLook()}catch(e){bugLog('knlook',e)}}
+function knSpawn(){try{knifeLook()}catch(e){}const o=knifePropAdd(false);if(o){o.m.traverse(c=>{if(c.isMesh&&c.material&&!Array.isArray(c.material))c.material=c.material.clone()});o.m.scale.set(1,1,KNT[NS.knife].l)}toast(KNT[NS.knife].n)}
+// манекены: «Still» стоит и ничего не делает; «Armed» с пистолетом, ничего не боится
+function npcSel(d){NS.npc=(NS.npc+d+NPCT.length)%NPCT.length;nsSave()}
+function npcSpawn(){const d=spawnDoll();if(!d)return;d.still=NS.npc===0;d.armed=NS.npc===1;
+ if(d.armed){const gm=new THREE.Group(),mt=new THREE.MeshStandardMaterial({color:0x15161a,roughness:.4,metalness:.6}),sl=new THREE.Mesh(new THREE.BoxGeometry(.034,.045,.2),mt),gr=new THREE.Mesh(new THREE.BoxGeometry(.03,.1,.05),mt);gr.position.set(0,-.065,.05);gm.add(sl,gr);gm.position.set(.235,-.2,.2);d.P.chest.g.add(gm);d.gun=gm;d.fireT=rnd(1,2)}
+ toast(NPCT[NS.npc])}
+const ARMFEAR={afraid:1,backoff:1,cower:1,flee:1,freeze:1,hide:1,horror:1,peek:1,recoil:1,surrender:1,lean:1,scoot:1};
+const ARMFX=[];
+function armedThink(d,dt){d.fear=0;d.knowsGun=false;d.knowsShot=false;if(d.rag||d.st==='grabbed'||d.st==='gsit')return;if(ARMFEAR[d.st])d.st='wander';
+ const cp=cam.position,dist=Math.hypot(cp.x-d.x,cp.z-d.z);if(dist>22||!los(eyeOf(d),cp))return;
+ d.lookP=cp;face(d,cp,dt,4);d.pt=(d.pt||0)-dt;if(dist>5&&d.pt<=0){d.pt=.7;goTo(d,cp.x,cp.z)}if(dist<=5){d.spd=0;d.path=null}
+ d.fireT-=dt;if(d.fireT<=0&&d.gun){d.fireT=rnd(.7,1.6);const mp=new V3(0,0,.13);d.gun.localToWorld(mp);try{sfxShot({pel:0,f:2200,auto:false})}catch(e){}
+  const fl=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),new THREE.MeshBasicMaterial({color:0xffd27a}));fl.position.copy(mp);scene.add(fl);
+  const tg=new V3(cp.x+rnd(-.5,.5),cp.y-.25+rnd(-.3,.3),cp.z+rnd(-.5,.5)),tr=new THREE.Line(new THREE.BufferGeometry().setFromPoints([mp,tg]),new THREE.LineBasicMaterial({color:0xffe6a8,transparent:true,opacity:.7}));scene.add(tr);ARMFX.push({a:fl,b:tr,t:.07})}}
+const think0_m=think;think=function(d,dt){think0_m(d,dt);
+ if(d.still&&d.alive&&!d.rag&&d.st!=='grabbed'&&d.st!=='gsit'){d.spd=0;d.vx=d.vz=0;d.path=null;d.goal=null;d.st='idle'}
+ if(d.armed&&d.alive)try{armedThink(d,dt)}catch(e){bugLog('armed',e)}};
+vrBtns=function(){const pg=VR.page==='main'?'set':VR.page,B=[],T=[['set','Settings',24,250],['spawn','Spawn',288,196],['gore','Gore',498,176],['log','Update Log',688,300]];
+ for(const t of T)B.push({t:t[1],x:t[2],y:20,w:t[3],h:66,tab:true,fn:()=>{VR.page=t[0]},on:()=>pg===t[0]});
+ const sm=(t,x,y,w,fn,on)=>B.push({t,x,y,w,h:46,fs:22,fn,on}),lab=(t,x,y)=>B.push({lab:t,x,y});
+ if(pg==='set'){lab('BRIGHTNESS',28,146);const sl={slider:true,x:28,y:160,w:500,h:46,val:NS.bright};sl.fn=()=>setBright(clamp(Math.round((VR.hpx-(sl.x+16))/(sl.w-32)*100),0,100));B.push(sl);
+  lab('HAND COLOR',28,252);HCN.forEach((n,i)=>sm(n,28+i*130,264,120,()=>setHand(i),()=>NS.hand===i));
+  lab('SOUNDS',28,356);sm('On',28,368,120,()=>setSnd(true),()=>NS.snd);sm('Off',158,368,120,()=>setSnd(false),()=>!NS.snd)}
+ if(pg==='spawn'){sm('<',28,150,60,()=>npcSel(-1));sm('Spawn NPC',96,150,260,()=>npcSpawn());sm('>',366,150,60,()=>npcSel(1));lab('NPC TYPE: '+NPCT[NS.npc].toUpperCase(),96,228);
+  sm('<',28,290,60,()=>knSel(-1));sm('Spawn Knife',96,290,260,()=>knSpawn());sm('>',366,290,60,()=>knSel(1));lab('KNIFE TYPE: '+KNT[NS.knife].n.toUpperCase(),96,368)}
+ if(pg==='gore'){lab('GORE LEVEL',28,146);sm('<',28,160,60,()=>goreSet(NS.gore-1));B.push({t:GN[NS.gore],x:96,y:160,w:200,h:46,fs:24});sm('>',304,160,60,()=>goreSet(NS.gore+1))}
+ return B};
+// частицы живут, пока меню открыто (около 30 к/с)
+const frameNU=frame;frame=function(rdt,dt){frameNU(rdt,dt);
+ for(let i=ARMFX.length-1;i>=0;i--){const f=ARMFX[i];f.t-=rdt;if(f.t<=0){scene.remove(f.a);scene.remove(f.b);ARMFX.splice(i,1)}}
+ if(VR.on&&VR.panel&&VP.m.visible&&VR.R){const B=VR.btns[VR.hover];if(B&&B.slider&&trigV(VR.R)>.5)B.fn()}
+if(VR.on&&VR.panel&&VP.m.visible){NU.t+=rdt;if(NU.t>.033){const d=NU.t;NU.t=0;try{nuStep(d);vrPanel()}catch(e){bugLog('nu',e)}}}};
+rd.toneMapping=THREE.LinearToneMapping;setBright(NS.bright);goreApply();try{knifeLook()}catch(e){}
 applyLang();
 rd.setAnimationLoop(loop);
 })();
